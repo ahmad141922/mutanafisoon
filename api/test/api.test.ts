@@ -186,6 +186,61 @@ describe('admin', () => {
   });
 });
 
+describe('showcase', () => {
+  async function approvedWith(extra: Record<string, unknown>) {
+    const r = await call('POST', '/v1/key-requests', { body: { ...validRequest, ...extra } });
+    expect(r.status).toBe(201);
+    const { request } = (await r.json()) as { request: { id: string } };
+    const a = await call('POST', `/v1/admin/key-requests/${request.id}/approve`, { token: ADMIN, body: {} });
+    return (await a.json()) as { apiKey: string; app: { id: string; showcase: { optedIn: boolean } } };
+  }
+  const list = async () => ((await (await call('GET', '/v1/showcase')).json()) as { apps: Record<string, unknown>[] }).apps;
+
+  it('shows only opted-in, admin-approved, active apps with recent usage — name, logo, link only', async () => {
+    const yes = await approvedWith({ appName: 'Sard', showcase: true, logoUrl: 'https://example.com/sard.png' });
+    expect(yes.app.showcase.optedIn).toBe(true);
+    const no = await approvedWith({ appName: 'Quiet App' });
+    expect(await list()).toEqual([]); // not approved yet
+
+    expect((await call('POST', `/v1/admin/apps/${yes.app.id}/showcase`, { token: ADMIN, body: { show: true } })).status).toBe(200);
+    expect(await list()).toEqual([]); // no usage yet
+
+    await call('POST', '/v1/events', { token: yes.apiKey, body: { learnerId: 'u_1', type: 'mushaf.opened' } });
+    const apps = await list();
+    expect(apps).toEqual([{ name: 'Sard', logoUrl: 'https://example.com/sard.png', url: 'https://example.com' }]);
+
+    // Admin cannot show an app whose owner did not opt in…
+    expect((await call('POST', `/v1/admin/apps/${no.app.id}/showcase`, { token: ADMIN, body: { show: true } })).status).toBe(409);
+    // …unless consent was recorded elsewhere.
+    expect((await call('POST', `/v1/admin/apps/${no.app.id}/showcase`, { token: ADMIN, body: { show: true, consentRecorded: true } })).status).toBe(200);
+
+    // Revoked keys disappear.
+    await call('POST', `/v1/admin/apps/${yes.app.id}/revoke`, { token: ADMIN });
+    expect(await list()).toEqual([]);
+  });
+
+  it('the owner can withdraw consent at any time', async () => {
+    const a = await approvedWith({ appName: 'Sard', showcase: true });
+    await call('POST', `/v1/admin/apps/${a.app.id}/showcase`, { token: ADMIN, body: { show: true } });
+    await call('POST', '/v1/events', { token: a.apiKey, body: { learnerId: 'u_1', type: 'mushaf.opened' } });
+    expect(await list()).toHaveLength(1);
+    expect((await call('POST', '/v1/me/showcase', { token: a.apiKey, body: { optIn: false } })).status).toBe(200);
+    expect(await list()).toEqual([]);
+    // Opting back in still needs the admin again.
+    await call('POST', '/v1/me/showcase', { token: a.apiKey, body: { optIn: true } });
+    expect(await list()).toEqual([]);
+  });
+
+  it('validates showcase inputs', async () => {
+    expect((await call('POST', '/v1/key-requests', { body: { ...validRequest, logoUrl: 'http://example.com/x.png' } })).status).toBe(400);
+    expect((await call('POST', '/v1/key-requests', { body: { ...validRequest, logoUrl: 'javascript:alert(1)' } })).status).toBe(400);
+    expect((await call('POST', '/v1/key-requests', { body: { ...validRequest, showcase: 'yes' } })).status).toBe(400);
+    const a = await approvedWith({ showcase: true });
+    expect((await call('POST', `/v1/admin/apps/${a.app.id}/showcase`, { token: ADMIN, body: { show: true, url: 'http://x.example' } })).status).toBe(400);
+    expect((await call('POST', `/v1/admin/apps/${a.app.id}/showcase`, { token: ADMIN, body: {} })).status).toBe(400);
+  });
+});
+
 describe('app routes', () => {
   it('rejects missing / unknown keys', async () => {
     expect((await call('GET', '/v1/me')).status).toBe(401);

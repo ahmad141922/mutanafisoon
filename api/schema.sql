@@ -15,7 +15,9 @@ CREATE TABLE IF NOT EXISTS key_requests (
   locale          TEXT NOT NULL DEFAULT 'ar',
   status          TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   decided_at      TEXT,
-  app_id          TEXT
+  app_id          TEXT,
+  showcase_opt_in INTEGER NOT NULL DEFAULT 0,  -- owner consent to appear in the public showcase
+  logo_url        TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_key_requests_status ON key_requests (status, created_at);
 
@@ -27,7 +29,11 @@ CREATE TABLE IF NOT EXISTS apps (
   time_zone   TEXT NOT NULL DEFAULT 'UTC',
   created_at  TEXT NOT NULL,
   request_id  TEXT,
-  active      INTEGER NOT NULL DEFAULT 1
+  active      INTEGER NOT NULL DEFAULT 1,
+  showcase_opt_in   INTEGER NOT NULL DEFAULT 0,  -- owner consent (can be withdrawn)
+  showcase_approved INTEGER NOT NULL DEFAULT 0,  -- admin review
+  logo_url    TEXT,                           -- https only
+  public_url  TEXT                            -- https only
 );
 
 CREATE TABLE IF NOT EXISTS learner_state (
