@@ -27,9 +27,11 @@
 **ممنوع:** تعديل نص حديث أو تخريجه أو رابطه، أو إضافة بشارة، دون مراجعة أحمد (اختبار `bisharat data … tamper guard` يحرس ذلك). لا عدّاد حسنات؛ حديث «الحرف بعشر» يُعرض نصًا فقط ولا يُضرب في عشرة. الأحاديث الضعيفة المستبعدة لا تدخل. لا تكتب آية من الذاكرة.
 
 ## النشر الحالي (حساب Cloudflare: Amsf321@gmail.com's Account)
-- الـ API: https://mutanafisoon-api.amsf321.workers.dev (Worker `mutanafisoon-api`، D1 `mutanafisoon` = `cb7ebe46-47e1-460b-90b2-594b2439de79`)
-- الصفحة: https://tajweedoo-mutanafisoon.amsf321.workers.dev (Worker أصول ثابتة من `landing/`، الإعداد `wrangler.jsonc` في الجذر)
-- لوحة الإدارة: https://tajweedoo-mutanafisoon.amsf321.workers.dev/admin
+- الـ API: https://mutanafisoon-api.tajweedoo.com (Worker `mutanafisoon-api`، D1 `mutanafisoon` = `cb7ebe46-47e1-460b-90b2-594b2439de79`، Workers Logs مفعّلة)
+- الصفحة: https://mutanafisoon.tajweedoo.com (Worker أصول ثابتة من `landing/`، الإعداد `wrangler.jsonc` في الجذر)
+- لوحة الإدارة: https://mutanafisoon.tajweedoo.com/admin
+- عناوين `*.amsf321.workers.dev` ما زالت تعمل احتياطًا.
+- ترحيلات D1 في `api/migrations/` (طُبّق `0002_showcase.sql` على الإنتاج 2026-11-18). `schema.sql` = الشكل الكامل لقاعدة جديدة.
 - النشر: `cd api && npm run deploy` للـ API، و`npm run deploy:landing` من الجذر للصفحة. **مرّر `--config` دائمًا**: wrangler من داخل `api/` التقط ملف الجذر مرة ونشر الصفحة بدل الـ API.
 - `ADMIN_TOKEN` سرّ في Cloudflare فقط (ليس في المستودع).
 
@@ -46,6 +48,11 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 ```
 على ويندوز بمسار طويل: أضف `--persist-to <مسار قصير>` لأوامر wrangler المحلية.
 
+## قسم «تطبيقات تستخدم متنافسون»
+- يظهر التطبيق فقط إذا: المفتاح فعّال + صاحبه وافق (`showcase_opt_in`) + وافق أحمد (`showcase_approved`) + عليه أحداث في آخر 30 يومًا.
+- يُعرض الاسم والشعار والرابط فقط، أبجديًا، بلا أرقام ولا ترتيب (روح الميثاق: لا مقارنة).
+- صاحب التطبيق يسحب موافقته بـ `POST /v1/me/showcase {optIn:false}` فيختفي فورًا؛ وإعادة الموافقة تحتاج موافقة الإدارة من جديد.
+
 ## ملاحظات تقنية
 - حالة المتعلّم JSON واحد لكل (app, learner) في D1 مع عمود `version` (قفل تفاؤلي، 5 محاولات).
 - الأيام محلية حسب `timeZone`؛ الليل من المغرب للفجر (`prayerTimes` أو 18/5)، والجمعة من مغرب الخميس لمغرب الجمعة.
@@ -58,7 +65,8 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 - [ ] تأكيد الرخصة وصاحب الحق.
 - [ ] اسم الريبو ورفعه (بعد الموافقة).
 - [x] النشر على Cloudflare (Worker + D1 + صفحة) — تم 2026-11-18 على عناوين workers.dev.
-- [ ] ربط دومين تجويدوو (بعد معرفة الدومين).
+- [x] ربط دومين تجويدوو: mutanafisoon.tajweedoo.com و mutanafisoon-api.tajweedoo.com.
+- [ ] **فترة تجريبية (قرار أحمد 2026-11-18):** API فقط، والريبو خاص. شروط فتح المصدر المقترحة: 2–3 تطبيقات (السرد أولها)، 4 أسابيع بلا أخطاء سلامة بيانات، ثبات المسارات وشكل الحالة، تأكيد الرخصة.
 - [ ] النشر التلقائي من GitHub (Workers Builds) — Root directory = `api` للـ API.
 - [ ] npm publish (بعد الرخصة ووجود نطاق `@tajweedoo`).
 - [ ] تجربة React Native على جهاز حقيقي.

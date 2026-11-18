@@ -23,8 +23,10 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 
 ## روابط حيّة · Live
 
-- Landing: https://tajweedoo-mutanafisoon.amsf321.workers.dev
-- API: https://mutanafisoon-api.amsf321.workers.dev/v1/health
+- Landing: https://mutanafisoon.tajweedoo.com
+- API: https://mutanafisoon-api.tajweedoo.com/v1/health
+
+> **فترة تجريبية · Beta:** الاستعمال الآن عبر الـ API المستضاف فقط، وسيُفتح مصدر الحزمة بعد الفترة التجريبية.
 
 ## البدء السريع · Quick start
 

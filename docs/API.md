@@ -1,6 +1,6 @@
 # Mutanafisoon hosted API
 
-Base URL: your Worker, e.g. `https://mutanafisoon-api.<account>.workers.dev`.
+Base URL: `https://mutanafisoon-api.tajweedoo.com` (beta).
 All bodies are JSON (camelCase). Every error has the same shape:
 
 ```json
@@ -49,6 +49,12 @@ curl https://API/v1/bisharat
   "message": "…", "hadith": "…", "takhrij": "…", "sourceUrl": "https://…", "status": "accepted" } ] }
 ```
 
+### `GET /v1/showcase`
+Apps shown under "Apps using Mutanafisoon": active key, owner opted in, admin approved, and real usage in the last 30 days. Name, logo and link only, alphabetical — no counts or ranking. Cached 10 minutes.
+```json
+{ "apps": [ { "name": "…", "logoUrl": "https://…", "url": "https://…" } ] }
+```
+
 ### `POST /v1/key-requests`
 CORS allowed only for `ALLOWED_ORIGINS`; a browser request from any other `Origin` gets `403 origin_not_allowed` (server-to-server calls without `Origin` are accepted). `website` is a honeypot and must be empty.
 
@@ -63,6 +69,8 @@ CORS allowed only for `ALLOWED_ORIGINS`; a browser request from any other `Origi
 | `usersEstimate` | optional `<1k` \| `1k-10k` \| `10k-100k` \| `>100k` |
 | `useCase` | 20–2000 |
 | `locale` | `ar` (default) \| `en` |
+| `showcase` | optional `true` = consent to appear in the showcase (default `false`) |
+| `logoUrl` | optional https URL of a square logo |
 
 ```bash
 curl -X POST https://API/v1/key-requests -H 'content-type: application/json' -d '{
@@ -85,6 +93,9 @@ curl https://API/v1/me -H "authorization: Bearer $MTN_KEY"
 { "app": { "id": "1ae1…", "name": "My Quran App", "timeZone": "Africa/Cairo", "keyPrefix": "mtn_live_6Ztb", "createdAt": "…" } }
 ```
 Revoked key → `403 key_revoked`; unknown key → `401 unauthorized`.
+
+### `POST /v1/me/showcase`
+Body `{ "optIn": true|false, "logoUrl"?: "https://…" }`. Opting out hides the app immediately; opting back in needs admin approval again.
 
 ### `POST /v1/events`
 Body: `{ "timeZone"?: IANA zone (default: the app's), "events": [ … ≤ 50 ] }` or a single event object.
@@ -171,6 +182,9 @@ Already decided → `409 already_decided`. The webhook gets `key_request.approve
 { "apps": [ { "id": "…", "name": "…", "keyPrefix": "…", "timeZone": "…", "createdAt": "…", "requestId": "…", "active": true,
   "eventsTotal": 1234, "eventsLast30": 456 } ] }
 ```
+
+### `POST /v1/admin/apps/:id/showcase`
+Body `{ "show": true|false, "name"?, "logoUrl"?, "url"?, "consentRecorded"?: true }`. `show: true` needs the owner's opt-in (`409 no_consent`) unless `consentRecorded` documents consent given elsewhere.
 
 ### `POST /v1/admin/apps/:id/revoke`
 `{ "app": { …, "active": false } }` — the key stops working immediately.

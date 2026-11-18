@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — unreleased (hosted beta)
+
+- Beta: hosted API only at https://mutanafisoon-api.tajweedoo.com; package open-sourced after the beta.
+- Showcase "Apps using Mutanafisoon": owner opt-in, admin approval, active usage; name/logo/link only, no ranking. `GET /v1/showcase`, `POST /v1/me/showcase`, `POST /v1/admin/apps/:id/showcase`; D1 migration `0002_showcase.sql`.
 
 - Engine: points for keeping the learner's own wird, mudawama (merciful runs, `maxGapDays ≥ 2`), istidrak, welcome-back, 11 default medals, khatma coverage (6236-bit set), surah completion across sessions.
 - 17 accepted bisharat with night / bedtime / qiyam / Friday windows, priority, cooldowns and a per-day cap.
