@@ -5,6 +5,7 @@
   "observability": {
     "enabled": true
   },
+  "routes": [{ "pattern": "mutanafisoon.tajweedoo.com", "custom_domain": true }],
   "assets": {
     "directory": "landing"
   }
