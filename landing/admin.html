@@ -9,34 +9,35 @@
 <title>إدارة متنافسون</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#fbfbf8;--ink:#15211e;--lapis:#24418f;--muted:#56625e;--line:rgba(21,33,30,.14);--wash:#f1f3f7;--danger:#8a2a1c;
+:root{color-scheme:dark;--paper:#0B1226;--ink:#F4F1E8;--lapis:#FFAB1A;--muted:#A9B3CC;--line:rgba(255,224,148,.14);--wash:#17244A;--danger:#FF9B73;--surface:#111A36;--deep:#070B16;--on-gold:#0B1226;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden}
-h1,h2{font-family:"Noto Naskh Arabic",serif;margin:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 "Cairo",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Cairo",system-ui,sans-serif;font-weight:700;margin:0}
+h1{font-family:"Reem Kufi","Cairo",sans-serif}
 h1{font-size:26px}
 h2{font-size:20px;margin-bottom:12px}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 18px 64px}
 :focus-visible{outline:3px solid var(--lapis);outline-offset:2px;border-radius:4px}
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
 .conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
 @media (max-width:700px){.conn{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:4px;font-size:14px;font-weight:500;min-width:0}
-input,select,textarea{font:15px inherit;font-family:inherit;color:var(--ink);border:1px solid rgba(21,33,30,.25);border-radius:8px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+input,select,textarea{font:15px inherit;font-family:inherit;color:var(--ink);border:1px solid rgba(255,224,148,.22);border-radius:8px;padding:8px 10px;background:var(--deep);width:100%;min-width:0}
 input.ltr{direction:ltr;text-align:left}
-button{font:500 14px "IBM Plex Sans Arabic",system-ui,sans-serif;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--lapis);background:var(--lapis);color:#fff}
-button.ghost{background:#fff;color:var(--lapis)}
-button.danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+button{font:700 14px "Cairo",system-ui,sans-serif;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--lapis);background:var(--lapis);color:var(--on-gold)}
+button.ghost{background:transparent;color:var(--lapis)}
+button.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
 button:disabled{opacity:.55;cursor:default}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 0;overflow-x:auto}
 .tabs button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 14px}
 .tabs button[aria-selected=true]{color:var(--lapis);border-bottom-color:var(--lapis)}
 .msg{margin:12px 0 0;padding:10px 12px;border-radius:8px;font-size:14px}
 .msg:empty{display:none}
-.msg.err{background:#f8ecea;color:var(--danger)}
-.msg.ok{background:#e8f1ec;color:#1d4d37}
+.msg.err{background:rgba(230,110,56,.14);color:#FFB89A}
+.msg.ok{background:rgba(63,211,168,.12);color:#9BF0D6}
 .list{list-style:none;margin:0;padding:0}
 .req{border-bottom:1px solid var(--line);padding:16px 0}
 .req:last-child{border-bottom:0}
@@ -47,7 +48,7 @@ button:disabled{opacity:.55;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}
 .row label{min-width:220px;flex:1}
 .key{margin-top:12px;padding:14px;border:2px solid var(--lapis);border-radius:10px;background:var(--wash)}
-.key code{display:block;font:14px var(--mono);direction:ltr;text-align:left;overflow-wrap:anywhere;background:#fff;padding:8px 10px;border-radius:6px;margin:8px 0}
+.key code{display:block;font:14px var(--mono);direction:ltr;text-align:left;overflow-wrap:anywhere;background:var(--deep);padding:8px 10px;border-radius:6px;margin:8px 0}
 .empty{color:var(--muted);padding:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
 th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
