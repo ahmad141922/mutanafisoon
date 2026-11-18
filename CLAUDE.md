@@ -26,6 +26,13 @@
 
 **ممنوع:** تعديل نص حديث أو تخريجه أو رابطه، أو إضافة بشارة، دون مراجعة أحمد (اختبار `bisharat data … tamper guard` يحرس ذلك). لا عدّاد حسنات؛ حديث «الحرف بعشر» يُعرض نصًا فقط ولا يُضرب في عشرة. الأحاديث الضعيفة المستبعدة لا تدخل. لا تكتب آية من الذاكرة.
 
+## النشر الحالي (حساب Cloudflare: Amsf321@gmail.com's Account)
+- الـ API: https://mutanafisoon-api.amsf321.workers.dev (Worker `mutanafisoon-api`، D1 `mutanafisoon` = `cb7ebe46-47e1-460b-90b2-594b2439de79`)
+- الصفحة: https://tajweedoo-mutanafisoon.amsf321.workers.dev (Worker أصول ثابتة من `landing/`، الإعداد `wrangler.jsonc` في الجذر)
+- لوحة الإدارة: https://tajweedoo-mutanafisoon.amsf321.workers.dev/admin
+- النشر: `cd api && npm run deploy` للـ API، و`npm run deploy:landing` من الجذر للصفحة. **مرّر `--config` دائمًا**: wrangler من داخل `api/` التقط ملف الجذر مرة ونشر الصفحة بدل الـ API.
+- `ADMIN_TOKEN` سرّ في Cloudflare فقط (ليس في المستودع).
+
 ## البنية
 - `src/` الحزمة (engine, charter, quran, time, mudawama, medals, labels, storage, client, ui, browser).
 - `api/` Worker (`src/index.ts`) + `schema.sql` + `scripts/smoke.mjs` (تجربة حقيقية كاملة).
@@ -50,7 +57,9 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 ## مفتوح
 - [ ] تأكيد الرخصة وصاحب الحق.
 - [ ] اسم الريبو ورفعه (بعد الموافقة).
-- [ ] النشر على Cloudflare (Worker + D1 + Pages) — كل خطوة بموافقة.
+- [x] النشر على Cloudflare (Worker + D1 + صفحة) — تم 2026-11-18 على عناوين workers.dev.
+- [ ] ربط دومين تجويدوو (بعد معرفة الدومين).
+- [ ] النشر التلقائي من GitHub (Workers Builds) — Root directory = `api` للـ API.
 - [ ] npm publish (بعد الرخصة ووجود نطاق `@tajweedoo`).
 - [ ] تجربة React Native على جهاز حقيقي.
 - [ ] Turnstile على نموذج طلب المفتاح (مقترح لمنع السبام؛ يحتاج حساب Cloudflare).
