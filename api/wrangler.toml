@@ -2,6 +2,11 @@ name = "mutanafisoon-api"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = true
+routes = [{ pattern = "mutanafisoon-api.tajweedoo.com", custom_domain = true }]
+
+# Workers Logs: errors and request traces in the dashboard (no learner payloads are logged).
+[observability]
+enabled = true
 
 [[d1_databases]]
 binding = "DB"
@@ -10,7 +15,7 @@ database_id = "cb7ebe46-47e1-460b-90b2-594b2439de79"
 
 [vars]
 # Comma-separated origins allowed to POST /v1/key-requests from a browser (the landing page).
-ALLOWED_ORIGINS = "https://tajweedoo-mutanafisoon.amsf321.workers.dev,http://localhost:4321"
+ALLOWED_ORIGINS = "https://mutanafisoon.tajweedoo.com,https://tajweedoo-mutanafisoon.amsf321.workers.dev,http://localhost:4321"
 EVENTS_PER_MINUTE = "1200"
 WEBHOOK_INCLUDE_KEY = "false"
 

@@ -349,6 +349,12 @@ async function postKeyRequest(req: Request, env: Env, ctx: ExecutionContextLike)
   }
   const useCase = cleanText(body.useCase, 'useCase', { min: 20, max: 2000, required: true })!;
   const locale = body.locale === 'en' ? 'en' : 'ar';
+  // Showcase is strictly opt-in: only an explicit `true` counts as consent.
+  if (body.showcase !== undefined && typeof body.showcase !== 'boolean') {
+    throw new HttpError(400, 'invalid_field', 'showcase must be true or false');
+  }
+  const showcase = body.showcase === true ? 1 : 0;
+  const logoUrl = cleanLogoUrl(body.logoUrl);
 
   // Count only well-formed submissions, so a typo does not lock a person out.
   const bucket = `kr:${await clientBucket(req)}`;
@@ -362,15 +368,15 @@ async function postKeyRequest(req: Request, env: Env, ctx: ExecutionContextLike)
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
   await env.DB.prepare(
-    `INSERT INTO key_requests (id, created_at, name, email, organization, app_name, app_url, platform, users_estimate, use_case, locale, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+    `INSERT INTO key_requests (id, created_at, name, email, organization, app_name, app_url, platform, users_estimate, use_case, locale, status, showcase_opt_in, logo_url)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
   )
-    .bind(id, createdAt, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale)
+    .bind(id, createdAt, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale, showcase, logoUrl)
     .run();
   if (Math.random() < 0.05) ctx.waitUntil(cleanupRateLimits(env).catch(() => undefined));
   await notify(env, ctx, {
     type: 'key_request.created',
-    request: { id, createdAt, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale },
+    request: { id, createdAt, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale, showcase: !!showcase, logoUrl },
   });
   return json({ request: { id, status: 'pending' } }, 201);
 }
@@ -391,6 +397,8 @@ function requestOut(r: Record<string, unknown>) {
     status: r.status,
     decidedAt: r.decided_at,
     appId: r.app_id,
+    showcase: !!r.showcase_opt_in,
+    logoUrl: r.logo_url ?? null,
   };
 }
 
@@ -403,7 +411,82 @@ function appOut(a: Record<string, unknown>) {
     createdAt: a.created_at,
     requestId: a.request_id ?? null,
     active: !!a.active,
+    showcase: {
+      optedIn: !!a.showcase_opt_in,
+      approved: !!a.showcase_approved,
+      logoUrl: a.logo_url ?? null,
+      url: a.public_url ?? null,
+    },
   };
+}
+
+/** Logos are shown on our public page: https only, no credentials, sane length. */
+function cleanLogoUrl(value: unknown): string | null {
+  const v = cleanText(value, 'logoUrl', { max: 400 });
+  if (!v) return null;
+  if (!isHttpUrl(v) || !v.startsWith('https://')) throw new HttpError(400, 'invalid_field', 'logoUrl must be an https URL');
+  return v;
+}
+
+/** Days of real usage needed for an app to count as "active" in the showcase. */
+const SHOWCASE_ACTIVE_DAYS = 30;
+
+async function listShowcase(env: Env): Promise<Response> {
+  const since = utcDay(new Date(Date.now() - (SHOWCASE_ACTIVE_DAYS - 1) * 86_400_000));
+  // Name, logo and link only — no counts and no ranking (charter: no comparison).
+  const { results } = await env.DB.prepare(
+    `SELECT a.name, a.logo_url, a.public_url FROM apps a
+     WHERE a.active = 1 AND a.showcase_opt_in = 1 AND a.showcase_approved = 1
+       AND EXISTS (SELECT 1 FROM usage_daily u WHERE u.app_id = a.id AND u.day >= ? AND u.events > 0)
+     ORDER BY a.name COLLATE NOCASE LIMIT 200`,
+  )
+    .bind(since)
+    .all<Record<string, unknown>>();
+  return json(
+    { apps: results.map((a) => ({ name: a.name, logoUrl: a.logo_url ?? null, url: a.public_url ?? null })) },
+    200,
+    { 'cache-control': 'public, max-age=600' },
+  );
+}
+
+/** Admin: show/hide an app in the showcase, optionally fixing its public name, logo or link. */
+async function setShowcase(req: Request, env: Env, id: string): Promise<Response> {
+  const body = ((await readJson(req, 4096, true)) ?? {}) as Record<string, unknown>;
+  if (typeof body.show !== 'boolean') throw new HttpError(400, 'invalid_field', 'show must be true or false');
+  const app = await env.DB.prepare('SELECT * FROM apps WHERE id = ?').bind(id).first<Record<string, unknown>>();
+  if (!app) throw new HttpError(404, 'not_found', 'No such app');
+  // Consent belongs to the app owner. The admin may record consent given elsewhere (e.g. by email).
+  const optedIn = !!app.showcase_opt_in || body.consentRecorded === true;
+  if (body.show && !optedIn) {
+    throw new HttpError(409, 'no_consent', 'The app owner has not opted in to the showcase');
+  }
+  const name = cleanText(body.name, 'name', { min: 2, max: 100 }) ?? (app.name as string);
+  const logoUrl = body.logoUrl === undefined ? (app.logo_url as string | null) : cleanLogoUrl(body.logoUrl);
+  let url = body.url === undefined ? (app.public_url as string | null) : cleanText(body.url, 'url', { max: 300 });
+  if (url && (!isHttpUrl(url) || !url.startsWith('https://'))) throw new HttpError(400, 'invalid_field', 'url must be an https URL');
+  url = url || null;
+  await env.DB.prepare(
+    `UPDATE apps SET showcase_approved = ?, showcase_opt_in = ?, name = ?, logo_url = ?, public_url = ? WHERE id = ?`,
+  )
+    .bind(body.show ? 1 : 0, optedIn ? 1 : 0, name, logoUrl, url, id)
+    .run();
+  const out = await env.DB.prepare('SELECT * FROM apps WHERE id = ?').bind(id).first<Record<string, unknown>>();
+  return json({ app: appOut(out!) });
+}
+
+/** App owner: opt in or out of the showcase at any time (opting out hides it immediately). */
+async function setMyShowcase(req: Request, env: Env, app: App): Promise<Response> {
+  const body = ((await readJson(req, 4096)) ?? {}) as Record<string, unknown>;
+  if (typeof body.optIn !== 'boolean') throw new HttpError(400, 'invalid_field', 'optIn must be true or false');
+  const logoUrl = body.logoUrl === undefined ? undefined : cleanLogoUrl(body.logoUrl);
+  if (body.optIn) {
+    await env.DB.prepare(`UPDATE apps SET showcase_opt_in = 1, logo_url = COALESCE(?, logo_url) WHERE id = ?`)
+      .bind(logoUrl ?? null, app.id)
+      .run();
+  } else {
+    await env.DB.prepare(`UPDATE apps SET showcase_opt_in = 0, showcase_approved = 0 WHERE id = ?`).bind(app.id).run();
+  }
+  return json({ showcase: { optedIn: body.optIn } });
 }
 
 async function listKeyRequests(env: Env, url: URL): Promise<Response> {
@@ -433,8 +516,10 @@ async function approveKeyRequest(req: Request, env: Env, ctx: ExecutionContextLi
   // Atomic: the app is created only if the request is still pending.
   const [ins] = await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO apps (id, name, key_hash, key_prefix, time_zone, created_at, request_id, active)
-       SELECT ?, app_name, ?, ?, ?, ?, id, 1 FROM key_requests WHERE id = ? AND status = 'pending'`,
+      `INSERT INTO apps (id, name, key_hash, key_prefix, time_zone, created_at, request_id, active, showcase_opt_in, showcase_approved, logo_url, public_url)
+       SELECT ?, app_name, ?, ?, ?, ?, id, 1, showcase_opt_in, 0, logo_url,
+              CASE WHEN app_url LIKE 'https://%' THEN app_url ELSE NULL END
+       FROM key_requests WHERE id = ? AND status = 'pending'`,
     ).bind(appId, keyHash, prefix, timeZone, now, id),
     env.DB.prepare(
       `UPDATE key_requests SET status = 'approved', decided_at = ?, app_id = ?
@@ -512,6 +597,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContextLike, url: URL
     return json({ bisharat: BISHARAT }, 200, { 'cache-control': 'public, max-age=3600' });
   }
   if (p === '/v1/key-requests' && m === 'POST') return postKeyRequest(req, env, ctx);
+  if (p === '/v1/showcase' && m === 'GET') return listShowcase(env);
 
   if (p.startsWith('/v1/admin/')) {
     await requireAdmin(req, env);
@@ -521,6 +607,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContextLike, url: URL
     if (p === '/v1/admin/apps' && m === 'GET') return listApps(env);
     r = /^\/v1\/admin\/apps\/([\w-]{1,64})\/revoke$/.exec(p);
     if (r && m === 'POST') return revokeApp(env, r[1]);
+    r = /^\/v1\/admin\/apps\/([\w-]{1,64})\/showcase$/.exec(p);
+    if (r && m === 'POST') return setShowcase(req, env, r[1]);
     throw new HttpError(404, 'not_found', 'No such route');
   }
 
@@ -528,6 +616,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContextLike, url: URL
     const app = await requireApp(req, env);
     return json({ app: { id: app.id, name: app.name, timeZone: app.time_zone, keyPrefix: app.key_prefix, createdAt: app.created_at } });
   }
+  if (p === '/v1/me/showcase' && m === 'POST') return setMyShowcase(req, env, await requireApp(req, env));
   if (p === '/v1/events' && m === 'POST') return postEvents(req, env, await requireApp(req, env));
   const lp = /^\/v1\/learners\/([^/]{1,400})(\/progress)?$/.exec(p);
   if (lp) {
@@ -540,7 +629,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContextLike, url: URL
       return deleteLearner(env, app, learnerFromPath(lp[1]));
     }
   }
-  const known = ['/v1/health', '/v1/bisharat', '/v1/key-requests', '/v1/me', '/v1/events'];
+  const known = ['/v1/health', '/v1/bisharat', '/v1/key-requests', '/v1/showcase', '/v1/me', '/v1/me/showcase', '/v1/events'];
   if (known.includes(p) || lp) throw new HttpError(405, 'method_not_allowed', `${m} is not allowed here`);
   throw new HttpError(404, 'not_found', 'No such route');
 }

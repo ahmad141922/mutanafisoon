@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>متنافسون — Mutanafisoon</title>
-<meta name="description" content="طبقة تحفيز خفيفة ومفتوحة المصدر لتطبيقات القرآن: نقاط على الوفاء بالورد، ومداومة، وأوسمة، وبشارات مخرّجة. بلا لوحة صدارة.">
+<meta name="description" content="طبقة تحفيز خفيفة لتطبيقات القرآن (فترة تجريبية): نقاط على الوفاء بالورد، ومداومة، وأوسمة، وبشارات مخرّجة. بلا لوحة صدارة.">
 <meta name="mtn-api" content="https://mutanafisoon-api.amsf321.workers.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,7 +194,20 @@ input[type=email],input[type=url]{direction:ltr;text-align:start}
 .status.err{background:rgba(230,110,56,.14);color:#FFB89A}
 .status.off{background:var(--wash);color:var(--ink)}
 
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
+.tag{font-size:11px;font-weight:600;color:var(--on-gold);background:var(--gold);border-radius:999px;padding:0 7px;margin-inline-start:4px;vertical-align:1px}
+.panel-note.soon{margin:0 0 12px;color:var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--lapis)}
+.apps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.apps:empty{display:none}
+.apps li{min-width:0}
+.apps a,.apps span.app{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}
+html[dir=rtl] .apps a,html[dir=rtl] .apps span.app{padding:10px 10px 10px 16px}
+.apps a:hover{border-color:var(--lapis)}
+.apps img,.apps .ini{width:44px;height:44px;border-radius:10px;flex:none;object-fit:contain;background:var(--deep)}
+.apps .ini{display:grid;place-items:center;font:700 18px var(--kufi);color:var(--lapis)}
+.apps-empty{color:var(--muted);margin:0}
+.apps-empty[hidden]{display:none}footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
 
@@ -224,7 +237,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
     <p class="ayah-ref" lang="ar">المطففين 26</p>
     <h1><span data-l="ar">طبقة تحفيز لتطبيقات القرآن، يتنافس فيها المرء مع نفسه</span><span data-l="en">A motivation layer for Quran apps, where each learner competes only with themselves</span></h1>
     <p class="lede"><span data-l="ar">نقاط على الوفاء بالورد الذي يختاره المتعلّم، ومداومة رحيمة لا تنكسر بيوم فائت، وأوسمة لا تُسحب، وبشارات من أحاديث مخرّجة تظهر في وقتها.</span><span data-l="en">Points for keeping the wird each learner chooses, a merciful streak that a missed day does not break, medals that are never taken back, and authenticated hadith that appear at the right moment.</span></p>
-    <p class="lede-note"><span data-l="ar">حزمة TypeScript مفتوحة المصدر بلا اعتمادات تشغيل، وواجهة مستضافة لمن يفضّل الخادم. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">An open-source TypeScript package with no runtime dependencies, plus a hosted API. No leaderboard, and no number is ever attached to reward.</span></p>
+    <p class="lede-note"><span data-l="ar">واجهة مستضافة (API) في فترة تجريبية مع أول التطبيقات، وسيُفتح مصدر الحزمة بعدها. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">A hosted API, in beta with our first apps; the package goes open source after the beta. No leaderboard, and no number is ever attached to reward.</span></p>
     <div class="cta">
       <a class="btn btn-solid" href="#integrate"><span data-l="ar">ابدأ التضمين</span><span data-l="en">Start integrating</span></a>
       <a class="btn btn-line" href="#key"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></a>
@@ -342,18 +355,34 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
       <p><span data-l="ar">ثلاث خطوات، ثم تعرض للمتعلّم ما يعيده المحرّك.</span><span data-l="en">Three steps, then show the learner whatever the engine returns.</span></p>
     </div>
     <ol class="steps">
-      <li><b><span data-l="ar">ثبّت أو اطلب مفتاحًا</span><span data-l="en">Install, or request a key</span></b><span data-l="ar">الحزمة تعمل محليًا بلا خادم. والواجهة المستضافة تحتاج مفتاحًا.</span><span data-l="en">The package runs locally with no server. The hosted API needs a key.</span></li>
+      <li><b><span data-l="ar">اطلب مفتاحًا</span><span data-l="en">Request a key</span></b><span data-l="ar">في الفترة التجريبية يكون الاستعمال عبر الواجهة المستضافة بمفتاح نراجعه يدويًا.</span><span data-l="en">During the beta, everything goes through the hosted API with a hand-reviewed key.</span></li>
       <li><b><span data-l="ar">أرسل الأحداث</span><span data-l="en">Send events</span></b><span data-l="ar">عند فتح المصحف، وإتمام القراءة أو المراجعة أو الدرس، وتحديد الورد.</span><span data-l="en">When the mushaf opens, when reading, review or a lesson completes, and when the wird is set.</span></li>
       <li><b><span data-l="ar">اعرض الاعترافات</span><span data-l="en">Show recognitions</span></b><span data-l="ar">كل حدث يعيد قائمة رسائل جاهزة للعرض، ومعها التقدّم متى طلبته.</span><span data-l="en">Each event returns ready-to-show messages, and progress whenever you ask.</span></li>
     </ol>
 
     <div class="tabs">
       <div role="tablist" aria-label="Integration options" id="tablist">
-        <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="true" tabindex="0">npm</button>
-        <button role="tab" id="t-script" aria-controls="p-script" aria-selected="false" tabindex="-1">&lt;script&gt;</button>
-        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">REST</button>
+        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="true" tabindex="0">REST</button>
+        <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="false" tabindex="-1">npm <span class="tag"><span data-l="ar">قريبًا</span><span data-l="en">soon</span></span></button>
+        <button role="tab" id="t-script" aria-controls="p-script" aria-selected="false" tabindex="-1">&lt;script&gt; <span class="tag"><span data-l="ar">قريبًا</span><span data-l="en">soon</span></span></button>
       </div>
-      <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0">
+      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0">
+<pre><code>MTN_API=https://mutanafisoon-api.amsf321.workers.dev
+
+curl -X POST "$MTN_API/v1/events" \
+  -H "Authorization: Bearer $MTN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"timeZone":"Africa/Cairo","events":[
+        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
+      ]}'
+
+curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
+  -H "Authorization: Bearer $MTN_KEY"</code></pre>
+        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
+      </div>
+      <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0" hidden>
+        <p class="panel-note soon"><span data-l="ar">قريبًا: الحزمة تُتاح على npm بعد الفترة التجريبية، ومعها فتح المصدر. حتى ذلك الحين الاستعمال عبر REST فقط.</span><span data-l="en">Coming soon: the package ships on npm after the beta, together with the open-source release. Until then, use REST.</span></p>
+
 <pre><code>npm i @tajweedoo/mutanafisoon
 
 import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
@@ -370,6 +399,8 @@ const shown = await engine.track({ learnerId: 'u_7f3a', type: 'reading.completed
 const progress = await engine.getProgress('u_7f3a');</code></pre>
       </div>
       <div role="tabpanel" id="p-script" aria-labelledby="t-script" tabindex="0" hidden>
+        <p class="panel-note soon"><span data-l="ar">قريبًا: الحزمة تُتاح على npm بعد الفترة التجريبية، ومعها فتح المصدر. حتى ذلك الحين الاستعمال عبر REST فقط.</span><span data-l="en">Coming soon: the package ships on npm after the beta, together with the open-source release. Until then, use REST.</span></p>
+
 <pre><code>&lt;script src="https://unpkg.com/@tajweedoo/mutanafisoon@0.1.0/dist/mutanafisoon.global.js"&gt;&lt;/script&gt;
 &lt;mutanafisoon-card id="card"&gt;&lt;/mutanafisoon-card&gt;
 &lt;script&gt;
@@ -381,20 +412,7 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
     .then((p) =&gt; { document.getElementById('card').progress = p; });
 &lt;/script&gt;</code></pre>
       </div>
-      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0" hidden>
-<pre><code>curl -X POST "$MTN_API/v1/events" \
-  -H "Authorization: Bearer $MTN_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"timeZone":"Africa/Cairo","events":[
-        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
-      ]}'
-
-curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
-  -H "Authorization: Bearer $MTN_KEY"</code></pre>
-        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
-      </div>
     </div>
-
     <div class="table-wrap">
       <table>
         <caption class="vh"><span data-l="ar">أنواع الأحداث</span><span data-l="en">Event types</span></caption>
@@ -418,11 +436,21 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
   </div>
 </section>
 
+<section class="band" id="apps" aria-labelledby="appsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="appsTitle"><span data-l="ar">تطبيقات تستخدم متنافسون</span><span data-l="en">Apps using Mutanafisoon</span></h2>
+      <p><span data-l="ar">بموافقة أصحابها، ومرتبة أبجديًا. لا أرقام ولا ترتيب، فالتنافس هنا بين المرء ونفسه.</span><span data-l="en">With their owners' consent, listed alphabetically. No numbers and no ranking.</span></p>
+    </div>
+    <ul class="apps" id="appsList" aria-live="polite"></ul>
+    <p class="apps-empty" id="appsEmpty"><span data-l="ar">نبدأ الآن مع أول التطبيقات. <a href="#key">اطلب مفتاحًا</a> وكن منها.</span><span data-l="en">We are starting with our first apps. <a href="#key">Request a key</a> and be one of them.</span></p>
+  </div>
+</section>
 <section class="band" id="key" aria-labelledby="keyTitle">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="keyTitle"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></h2>
-      <p><span data-l="ar">الحزمة لا تحتاج مفتاحًا. المفتاح للواجهة المستضافة فقط، ونراجع كل طلب يدويًا ونردّ على بريدك.</span><span data-l="en">The package needs no key. Keys are for the hosted API only; we review each request by hand and reply by email.</span></p>
+      <p><span data-l="ar">نحن في فترة تجريبية مع عدد محدود من التطبيقات. نراجع كل طلب يدويًا ونردّ على بريدك.</span><span data-l="en">We are in a beta with a small number of apps. We review each request by hand and reply by email.</span></p>
     </div>
     <form class="form" id="keyForm" novalidate>
       <div class="field">
@@ -470,7 +498,14 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
         <textarea id="f-use" name="useCase" required minlength="20" maxlength="2000" aria-describedby="f-use-hint"></textarea>
         <span class="hint" id="f-use-hint"><span data-l="ar">من 20 إلى 2000 حرف. صف تطبيقك والأحداث التي سترسلها.</span><span data-l="en">20 to 2000 characters. Describe your app and the events you will send.</span></span>
       </div>
-      <div class="vh" aria-hidden="true">
+      <div class="field full showcase-opt">
+        <label class="check"><input type="checkbox" id="f-showcase" name="showcase" value="1"> <span><span data-l="ar">اعرض اسم تطبيقي وشعاره في قسم «تطبيقات تستخدم متنافسون»</span><span data-l="en">Show my app's name and logo under "Apps using Mutanafisoon"</span></span></label>
+        <span class="hint"><span data-l="ar">اختياري. لا يظهر إلا بعد مراجعتنا ومع استعمال فعلي، ويمكنك سحب الموافقة في أي وقت.</span><span data-l="en">Optional. Shown only after our review and with real usage; you can withdraw at any time.</span></span>
+      </div>
+      <div class="field full" id="logoField" hidden>
+        <label for="f-logo"><span data-l="ar">رابط الشعار</span><span data-l="en">Logo URL</span> <span class="opt"><span data-l="ar">(https، مربع، PNG أو SVG)</span><span data-l="en">(https, square, PNG or SVG)</span></span></label>
+        <input id="f-logo" name="logoUrl" type="url" maxlength="400" placeholder="https://">
+      </div>      <div class="vh" aria-hidden="true">
         <label for="f-website">Website</label>
         <input id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
@@ -485,7 +520,7 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
 
 <footer>
   <div class="wrap">
-    <span><span data-l="ar">متنافسون، مشروع مفتوح المصدر — إحدى مشاريع <span lang="en" class="tj">Tajweedoo</span>.</span><span data-l="en">Mutanafisoon, an open-source project by <span class="tj">Tajweedoo</span>.</span></span>
+    <span><span data-l="ar">متنافسون — إحدى مشاريع <span lang="en" class="tj">Tajweedoo</span>. فترة تجريبية، وسيُفتح المصدر بعدها.</span><span data-l="en">Mutanafisoon, a <span class="tj">Tajweedoo</span> project. In beta; open source to follow.</span></span>
     <span><span data-l="ar">لا لوحة صدارة. التنافس هنا بين المرء ونفسه.</span><span data-l="en">No leaderboard. The only competition is with yourself.</span></span>
   </div>
 </footer>
@@ -774,7 +809,9 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
       name: fd.get('name'), email: fd.get('email'), organization: fd.get('organization') || undefined,
       appName: fd.get('appName'), appUrl: fd.get('appUrl') || undefined, platform: fd.get('platform'),
       usersEstimate: fd.get('usersEstimate') || undefined, useCase: fd.get('useCase'),
-      locale: lang, website: fd.get('website') || ''
+      locale: lang, website: fd.get('website') || '',
+      showcase: fd.get('showcase') === '1',
+      logoUrl: (fd.get('showcase') === '1' && fd.get('logoUrl')) || undefined
     };
     var btn = document.getElementById('submitBtn');
     btn.disabled = true;
@@ -783,7 +820,7 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
-        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); return; }
+        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); logoField.hidden = true; return; }
         if (res.status === 429) { setStatus('err', T[lang].rate); return; }
         var msg = data && data.error && data.error.message;
         var generic = lang === 'ar'
@@ -794,6 +831,55 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
     }).catch(function () { setStatus('err', T[lang].net); })
       .then(function () { btn.disabled = false; });
   });
+
+  /* ------------------------------------------------------------- showcase */
+  var logoField = document.getElementById('logoField');
+  document.getElementById('f-showcase').addEventListener('change', function (e) {
+    logoField.hidden = !e.target.checked;
+  });
+
+  function initials(name) {
+    var parts = String(name || '').trim().split(/\s+/);
+    return ((parts[0] || '').charAt(0) + (parts[1] || '').charAt(0)).toUpperCase() || '؟';
+  }
+  function safeHttps(u) {
+    try { var x = new URL(u); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; }
+  }
+  function loadShowcase() {
+    var base = apiBase();
+    var list = document.getElementById('appsList');
+    var empty = document.getElementById('appsEmpty');
+    if (!base) return;
+    fetch(base + '/v1/showcase').then(function (r) { return r.ok ? r.json() : { apps: [] }; }).then(function (data) {
+      var apps = (data && data.apps) || [];
+      list.textContent = '';
+      apps.forEach(function (a) {
+        var li = document.createElement('li');
+        var href = safeHttps(a.url);
+        var box = document.createElement(href ? 'a' : 'span');
+        if (href) { box.href = href; box.target = '_blank'; box.rel = 'noopener noreferrer'; } else { box.className = 'app'; }
+        var ini = document.createElement('span');
+        ini.className = 'ini'; ini.setAttribute('aria-hidden', 'true'); ini.textContent = initials(a.name);
+        var logo = safeHttps(a.logoUrl);
+        if (logo) {
+          var img = document.createElement('img');
+          img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+          img.width = 44; img.height = 44; img.src = logo;
+          img.onerror = function () { img.replaceWith(ini); };
+          box.appendChild(img);
+        } else {
+          box.appendChild(ini);
+        }
+        var name = document.createElement('span');
+        name.textContent = a.name;
+        box.appendChild(name);
+        li.appendChild(box);
+        list.appendChild(li);
+      });
+      empty.hidden = apps.length > 0;
+    }).catch(function () { /* keep the empty state */ });
+  }
+  loadShowcase();
 
   applyLang(lang);
 })();
