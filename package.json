@@ -39,7 +39,9 @@
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && esbuild src/browser.ts --bundle --format=iife --global-name=Mutanafisoon --minify --target=es2019 --outfile=dist/mutanafisoon.global.js && node scripts/copy-landing.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "deploy:landing": "npm run build && wrangler deploy --config wrangler.jsonc",
+    "dev:landing": "wrangler dev --config wrangler.jsonc"
   },
   "keywords": [
     "quran",
@@ -57,6 +59,7 @@
     "esbuild": "^0.24.0",
     "happy-dom": "^15.11.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "wrangler": "^4.164.0"
   }
 }

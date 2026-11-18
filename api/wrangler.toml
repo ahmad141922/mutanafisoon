@@ -6,12 +6,11 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "mutanafisoon"
-# Set after `npx wrangler d1 create mutanafisoon`.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "cb7ebe46-47e1-460b-90b2-594b2439de79"
 
 [vars]
 # Comma-separated origins allowed to POST /v1/key-requests from a browser (the landing page).
-ALLOWED_ORIGINS = "http://localhost:4321"
+ALLOWED_ORIGINS = "https://tajweedoo-mutanafisoon.amsf321.workers.dev,http://localhost:4321"
 EVENTS_PER_MINUTE = "1200"
 WEBHOOK_INCLUDE_KEY = "false"
 

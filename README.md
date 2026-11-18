@@ -21,6 +21,11 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 | `examples/` | React hook، ومحوّل AsyncStorage لـ React Native، وخادم Node يستعمل `createClient` |
 | `docs/` | [INTEGRATION.md](docs/INTEGRATION.md) · [API.md](docs/API.md) |
 
+## روابط حيّة · Live
+
+- Landing: https://tajweedoo-mutanafisoon.amsf321.workers.dev
+- API: https://mutanafisoon-api.amsf321.workers.dev/v1/health
+
 ## البدء السريع · Quick start
 
 ```bash
