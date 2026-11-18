@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متنافسون — Mutanafisoon</title>
+<meta name="description" content="طبقة تحفيز خفيفة ومفتوحة المصدر لتطبيقات القرآن: نقاط على الوفاء بالورد، ومداومة، وأوسمة، وبشارات مخرّجة. بلا لوحة صدارة.">
+<meta name="mtn-api" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfbf8; --ink:#15211e; --lapis:#24418f; --gold:#9a7120;
+  --muted:#56625e; --line:rgba(21,33,30,.13); --wash:#f1f3f7; --lapis-soft:#e7ecf6;
+  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --head:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--body);overflow-x:hidden}
+html[lang=ar] [data-l=en], html[lang=en] [data-l=ar]{display:none !important}
+a{color:var(--lapis);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.vh{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{font-family:var(--head);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+.nav{display:flex;gap:18px;align-items:center;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--lapis)}
+.lang{font:500 14px var(--body);background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+.lang:hover{border-color:var(--lapis);color:var(--lapis)}
+@media (max-width:720px){.nav a{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;padding:40px 0 72px;align-items:start}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:36px}}
+.ayah{font-family:"Amiri Quran",serif;font-size:clamp(28px,4.2vw,44px);line-height:2.1;color:var(--lapis);margin:0 0 4px;direction:rtl;text-align:start}
+html[lang=en] .ayah{text-align:right}
+.ayah-ref{font-size:14px;color:var(--muted);margin-bottom:28px}
+html[lang=en] .ayah-ref{text-align:right}
+.hero h1{font-size:clamp(30px,4.4vw,48px);margin-bottom:18px;max-width:18ch}
+.lede{font-size:19px;color:var(--ink);max-width:36em}
+.lede-note{color:var(--muted);font-size:16px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 16px var(--body);padding:10px 20px;border-radius:10px;border:1px solid var(--lapis);text-decoration:none;cursor:pointer}
+.btn-solid{background:var(--lapis);color:#fff}
+.btn-solid:hover{background:#1c3475}
+.btn-line{background:transparent;color:var(--lapis)}
+.btn-line:hover{background:var(--lapis-soft)}
+
+/* demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 0 rgba(21,33,30,.04),0 18px 40px -28px rgba(21,33,30,.35)}
+.demo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.demo-head h2{font-size:19px}
+.clock{font:500 13px var(--mono);color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.state{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.ring{width:112px;height:112px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tr{stroke:var(--wash)}
+.ring .br{stroke:var(--lapis);transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.25}
+.ring .pct{font:600 22px var(--body);display:block}
+.ring .cap{font-size:12px;color:var(--muted)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.figs div{min-width:0}
+.figs dt{font-size:13px;color:var(--muted)}
+.figs dd{margin:0;font:600 19px var(--body)}
+.medals{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none;min-height:28px}
+.medals li{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500}
+.medals .none{border:0;color:var(--muted);padding:0}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+@media (max-width:480px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.actions button{font:500 14px/1.35 var(--body);padding:9px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer;min-height:44px}
+.actions button:hover{border-color:var(--lapis);color:var(--lapis)}
+.actions .next{background:var(--ink);color:#fff;border-color:var(--ink)}
+.actions .next:hover{background:#000;color:#fff}
+.log-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+.log-head h3{font-size:15px;font-family:var(--body);font-weight:600}
+.reset{font:500 13px var(--body);background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border-top:1px solid var(--line)}
+.log li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.log .day{font:500 12px var(--mono);color:var(--muted);display:block;direction:ltr;unicode-bidi:isolate;text-align:start}
+.log .k{font-size:12px;color:var(--muted);margin-inline-end:6px}
+.log .medal-row{color:var(--gold)}
+.log .new{animation:in .45s ease-out}
+@keyframes in{from{background:var(--lapis-soft)}to{background:transparent}}
+.log details summary{cursor:pointer;color:var(--ink)}
+.log details summary::marker{color:var(--lapis)}
+.log .src{font-size:13.5px;color:var(--muted);margin:8px 0 2px;padding-inline-start:12px;border-inline-start:2px solid var(--lapis-soft)}
+.log .empty{color:var(--muted)}
+
+/* sections */
+section.band{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;margin-bottom:36px}
+@media (max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr);gap:12px}}
+.sec-head p{color:var(--muted);margin:0}
+
+/* offers: a ledger, not cards */
+.ledger{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+.ledger > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media (max-width:820px){.ledger > div{grid-template-columns:minmax(0,1fr);gap:6px}}
+.ledger dt{font-family:var(--head);font-size:21px;font-weight:600}
+.ledger dd{margin:0;color:var(--ink)}
+.ledger code{font:14px var(--mono);background:var(--wash);padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:isolate}
+
+/* charter */
+.charter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+@media (max-width:820px){.charter{grid-template-columns:minmax(0,1fr)}}
+.charter > div{padding:26px 28px}
+.charter > div + div{border-inline-start:1px solid var(--line)}
+@media (max-width:820px){.charter > div + div{border-inline-start:0;border-top:1px solid var(--line)}}
+.charter h3{font-size:28px;margin-bottom:12px}
+.charter .no h3{color:var(--ink)}
+.charter .yes h3{color:var(--lapis)}
+.charter ul{margin:0;padding:0;list-style:none}
+.charter li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.charter li:last-child{border-bottom:0}
+.charter li b{font-weight:600}
+
+/* bisharat */
+.bis{list-style:none;margin:0;padding:0;counter-reset:none;border-top:2px solid var(--ink)}
+.bis > li{border-bottom:1px solid var(--line)}
+.bis summary{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:16px 4px;cursor:pointer;list-style:none}
+.bis summary::-webkit-details-marker{display:none}
+.bis .n{font:600 15px var(--body);color:var(--lapis)}
+.bis .msg{font-family:var(--head);font-size:18px;line-height:1.8}
+.bis .when{font-size:13px;color:var(--muted);white-space:nowrap}
+.bis .plus{display:inline-block;width:12px;height:12px;position:relative;margin-inline-start:8px}
+.bis .plus::before,.bis .plus::after{content:"";position:absolute;background:var(--lapis);inset:5px 0;height:2px}
+.bis .plus::after{transform:rotate(90deg);transition:transform .2s}
+.bis details[open] .plus::after{transform:rotate(0)}
+.bis .body{padding:0 calc(2.4em + 18px) 20px 4px;color:var(--ink)}
+html[dir=ltr] .bis .body{padding:0 4px 20px calc(2.4em + 18px)}
+.bis .hadith{font-family:var(--head);font-size:17px;line-height:1.95;margin:0 0 8px}
+.bis .tk{font-size:14px;color:var(--muted);margin:0}
+@media (max-width:620px){.bis summary{grid-template-columns:2em minmax(0,1fr)}.bis .when{grid-column:2}.bis .body,html[dir=ltr] .bis .body{padding:0 4px 18px}}
+.note{margin-top:18px;font-size:15px;color:var(--muted);padding:14px 16px;background:var(--wash);border-radius:10px}
+
+/* integrate */
+.steps{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:16px}}
+.steps li{counter-increment:s;padding-top:14px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s);font:600 15px var(--body);color:var(--lapis);display:block;margin-bottom:4px}
+.steps b{display:block;font-family:var(--head);font-size:19px;font-weight:600;margin-bottom:4px}
+.tabs{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line);background:var(--paper);overflow-x:auto}
+[role=tab]{font:500 15px var(--body);padding:12px 20px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--lapis);border-bottom-color:var(--lapis);background:#fff}
+[role=tabpanel]{padding:18px 20px}
+pre{margin:0;direction:ltr;text-align:left;overflow:auto;font:13.5px/1.65 var(--mono);background:#14201d;color:#e6ece9;padding:16px 18px;border-radius:10px;max-width:100%}
+pre .c{color:#8fa39c}
+.panel-note{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+.table-wrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--paper);font-size:14px}
+tr:last-child td{border-bottom:0}
+td code{font:13.5px var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+
+/* form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:820px}
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:14.5px;font-weight:500}
+label .opt{color:var(--muted);font-weight:400}
+input,select,textarea{font:16px var(--body);color:var(--ink);background:#fff;border:1px solid rgba(21,33,30,.25);border-radius:9px;padding:10px 12px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lapis);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+input[type=email],input[type=url]{direction:ltr;text-align:start}
+.hint{font-size:13px;color:var(--muted)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.status{font-size:15px;margin:0;padding:12px 14px;border-radius:9px;grid-column:1/-1}
+.status:empty{display:none}
+.status.ok{background:#e8f1ec;color:#1d4d37}
+.status.err{background:#f8ecea;color:#7a2a1d}
+.status.off{background:var(--wash);color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
+
+<header class="wrap top">
+  <a class="brand" href="#"><span>متنافسون</span><small>Mutanafisoon</small></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#charter"><span data-l="ar">الميثاق</span><span data-l="en">Charter</span></a>
+    <a href="#bisharat"><span data-l="ar">البشارات</span><span data-l="en">Bisharat</span></a>
+    <a href="#integrate"><span data-l="ar">التضمين</span><span data-l="en">Integrate</span></a>
+    <a href="#key"><span data-l="ar">طلب مفتاح</span><span data-l="en">Request a key</span></a>
+    <button class="lang" id="langBtn" type="button" lang="en">English</button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <p class="ayah" lang="ar">«وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ»</p>
+    <p class="ayah-ref" lang="ar">المطففين 26</p>
+    <h1><span data-l="ar">طبقة تحفيز لتطبيقات القرآن، يتنافس فيها المرء مع نفسه</span><span data-l="en">A motivation layer for Quran apps, where each learner competes only with themselves</span></h1>
+    <p class="lede"><span data-l="ar">نقاط على الوفاء بالورد الذي يختاره المتعلّم، ومداومة رحيمة لا تنكسر بيوم فائت، وأوسمة لا تُسحب، وبشارات من أحاديث مخرّجة تظهر في وقتها.</span><span data-l="en">Points for keeping the wird each learner chooses, a merciful streak that a missed day does not break, medals that are never taken back, and authenticated hadith that appear at the right moment.</span></p>
+    <p class="lede-note"><span data-l="ar">حزمة TypeScript مفتوحة المصدر بلا اعتمادات تشغيل، وواجهة مستضافة لمن يفضّل الخادم. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">An open-source TypeScript package with no runtime dependencies, plus a hosted API. No leaderboard, and no number is ever attached to reward.</span></p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#integrate"><span data-l="ar">ابدأ التضمين</span><span data-l="en">Start integrating</span></a>
+      <a class="btn btn-line" href="#key"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></a>
+    </div>
+  </div>
+
+  <section class="demo" aria-labelledby="demoTitle">
+    <div class="demo-head">
+      <h2 id="demoTitle"><span data-l="ar">جرّب المحرّك الحقيقي</span><span data-l="en">Try the real engine</span></h2>
+      <span class="clock" id="clock" aria-live="off"></span>
+    </div>
+    <div class="state">
+      <div class="ring" role="img" id="ring" aria-label="">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="tr" cx="50" cy="50" r="42" fill="none" stroke-width="9"/>
+          <circle class="br" id="ringBar" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+        </svg>
+        <span class="in"><span><span class="pct" id="ringPct">0%</span><span class="cap"><span data-l="ar">ورد اليوم</span><span data-l="en">Today's wird</span></span></span></span>
+      </div>
+      <dl class="figs">
+        <div><dt><span data-l="ar">النقاط</span><span data-l="en">Points</span></dt><dd id="fPoints">0</dd></div>
+        <div><dt><span data-l="ar">الورد</span><span data-l="en">Wird</span></dt><dd id="fWird">5</dd></div>
+        <div><dt><span data-l="ar">المداومة الحالية</span><span data-l="en">Current run</span></dt><dd id="fRun">0</dd></div>
+        <div><dt><span data-l="ar">أيام محفوظة</span><span data-l="en">Kept days</span></dt><dd id="fKept">0</dd></div>
+      </dl>
+    </div>
+    <ul class="medals" id="medals" aria-label="Medals"></ul>
+    <div class="actions" role="group" aria-label="Demo actions">
+      <button type="button" data-act="open"><span data-l="ar">فتحت المصحف</span><span data-l="en">Opened the mushaf</span></button>
+      <button type="button" data-act="read5"><span data-l="ar">قرأت وردي 5 آيات</span><span data-l="en">Read my wird (5 ayat)</span></button>
+      <button type="button" data-act="read10"><span data-l="ar">ضعف الورد</span><span data-l="en">Double the wird</span></button>
+      <button type="button" data-act="kursi"><span data-l="ar">آية الكرسي قبل النوم</span><span data-l="en">Ayat al-Kursi at bedtime</span></button>
+      <button type="button" data-act="mulk"><span data-l="ar">سورة الملك</span><span data-l="en">Surat al-Mulk</span></button>
+      <button type="button" data-act="next" class="next"><span data-l="ar">اليوم التالي</span><span data-l="en">Next day</span></button>
+    </div>
+    <div class="log-head">
+      <h3><span data-l="ar">ما يراه المتعلّم</span><span data-l="en">What the learner sees</span></h3>
+      <button class="reset" type="button" id="resetBtn"><span data-l="ar">ابدأ من جديد</span><span data-l="en">Start over</span></button>
+    </div>
+    <ol class="log" id="log" aria-live="polite"></ol>
+  </section>
+</div>
+
+<section class="band" id="offers" aria-labelledby="offersTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="offersTitle"><span data-l="ar">ماذا يقدّم</span><span data-l="en">What you get</span></h2>
+      <p><span data-l="ar">أربع قطع تعمل معًا أو كلٌّ على حدة، فاختر ما يناسب تطبيقك.</span><span data-l="en">Four pieces that work together or on their own. Use the ones your app needs.</span></p>
+    </div>
+    <dl class="ledger">
+      <div>
+        <dt><span data-l="ar">محرّك يعمل داخل تطبيقك</span><span data-l="en">An engine inside your app</span></dt>
+        <dd><span data-l="ar">حزمة <code>@tajweedoo/mutanafisoon</code> بلا اعتمادات تشغيل. ترسل لها أحداثًا مثل «قرأ 2:1-20» فتعيد لك ما يُعرض للمتعلّم: نقاط، ووفاء بالورد، واستدراك، وأوسمة، وبشارات. البيانات تبقى عندك.</span><span data-l="en">The <code>@tajweedoo/mutanafisoon</code> package has no runtime dependencies. Send it events such as “read 2:1-20” and it returns what to show the learner: points, wird kept, make-ups, medals and bisharat. Data stays with you.</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="ar">واجهة مستضافة</span><span data-l="en">A hosted API</span></dt>
+        <dd><span data-l="ar">إن كان تطبيقك على أكثر من جهاز، أرسل الأحداث من خادمك إلى الواجهة بمفتاح خاص، واقرأ التقدّم من أي مكان. تحفظ مراجع الآيات فقط، ولا تستقبل نص القرآن أبدًا.</span><span data-l="en">If your learners use several devices, send events from your server with a private key and read progress anywhere. It stores ayah references only, never Quran text.</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="ar">بطاقة جاهزة</span><span data-l="en">A ready-made card</span></dt>
+        <dd><span data-l="ar">عنصر <code>&lt;mutanafisoon-card&gt;</code> يعرض حلقة الورد والنقاط والمداومة والأوسمة، من اليمين إلى اليسار، وتغيّر ألوانه بمتغيرات <code>--mtn-*</code>.</span><span data-l="en">The <code>&lt;mutanafisoon-card&gt;</code> element shows the wird ring, points, constancy and medals, right-to-left by default, themed with <code>--mtn-*</code> variables.</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="ar">سبع عشرة بشارة مخرّجة</span><span data-l="en">Seventeen authenticated bisharat</span></dt>
+        <dd><span data-l="ar">لكل بشارة نص الحديث وتخريجه ورابط مصدره، وتظهر عند مناسبتها: الكهف يوم الجمعة، وخواتيم البقرة ليلًا، والملك قبل النوم. ولك أن تعطّل أيًّا منها.</span><span data-l="en">Each comes with its hadith text, takhrij and a source link, and appears when it fits: al-Kahf on Friday, the last ayat of al-Baqarah at night, al-Mulk at bedtime. You can switch any of them off.</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="charter" aria-labelledby="charterTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="charterTitle"><span data-l="ar">الميثاق</span><span data-l="en">The charter</span></h2>
+      <p><span data-l="ar">هذه ليست وعودًا في صفحة؛ هي قيود في الكود. الإعداد الذي يخالفها يُرفض عند التشغيل.</span><span data-l="en">These are not promises on a page; they are constraints in the code. A configuration that breaks them is rejected at start-up.</span></p>
+    </div>
+    <div class="charter">
+      <div class="no">
+        <h3><span data-l="ar">لا</span><span data-l="en">No</span></h3>
+        <ul>
+          <li><span data-l="ar"><b>لا رقم يُنسب إلى الأجر.</b> أي عنوان أو وسام فيه «حسنات» أو «أجر» أو «ثواب» يُرفض.</span><span data-l="en"><b>No number attached to reward.</b> Any label or medal mentioning hasanat, ajr or thawab is rejected.</span></li>
+          <li><span data-l="ar"><b>لا لوحة صدارة</b> ولا مقارنة بين المتعلّمين، لا في الحزمة ولا في الواجهة.</span><span data-l="en"><b>No leaderboard</b> and no comparison between learners, in the package or the API.</span></li>
+          <li><span data-l="ar"><b>لا خصم نقاط</b> ولا سحب أوسمة ولا رسائل تخويف.</span><span data-l="en"><b>No deductions</b>, no medals taken away, no fear messages.</span></li>
+          <li><span data-l="ar"><b>لا صناديق عشوائية</b> ولا مكافآت متغيرة ولا مراهنة.</span><span data-l="en"><b>No loot boxes</b>, variable rewards or wagers.</span></li>
+        </ul>
+      </div>
+      <div class="yes">
+        <h3><span data-l="ar">نعم</span><span data-l="en">Yes</span></h3>
+        <ul>
+          <li><span data-l="ar"><b>النقاط على الوفاء</b> بالورد الذي يحدده المتعلّم لنفسه، لا على الكمية.</span><span data-l="en"><b>Points for keeping</b> the wird the learner sets for themselves, not for volume.</span></li>
+          <li><span data-l="ar"><b>رحمة في المداومة:</b> لا تنكسر إلا بعد فجوة أطول من يومين على الأقل، ويمكن استدراك ما فات.</span><span data-l="en"><b>Merciful constancy:</b> a run survives gaps of at least two days, and missed days can be made up.</span></li>
+          <li><span data-l="ar"><b>ترحيب بعد الغياب</b>، لا عتاب.</span><span data-l="en"><b>A welcome after absence</b>, never a reproach.</span></li>
+          <li><span data-l="ar"><b>خصوصية:</b> معرّفات مستعارة فقط، ومراجع الآيات دون نصها، وحق المحو. ووضعا قبل النوم والقيام يفعّلهما المتعلّم بنفسه.</span><span data-l="en"><b>Privacy:</b> pseudonymous ids only, ayah references without text, and the right to erasure. Bedtime and qiyam modes are opt-in by the learner.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bisharat" aria-labelledby="bisTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="bisTitle"><span data-l="ar">البشارات السبع عشرة</span><span data-l="en">The seventeen bisharat</span></h2>
+      <p><span data-l="ar">راجعها مختص، وكلها من أحاديث صحيحة أو حسنة. افتح أيًّا منها لترى نص الحديث وتخريجه ومصدره. تبقى بالعربية في كل اللغات.</span><span data-l="en">Reviewed by a specialist; every one is from a sahih or hasan hadith. Open one to see its text, takhrij and source. They stay in Arabic in every language.</span></p>
+    </div>
+    <ol class="bis" id="bisList" lang="ar" dir="rtl"></ol>
+    <p class="note"><span data-l="ar">البشارة 17 (الحلقة) نصّها «في بيت من بيوت الله»، فالحلقات عن بُعد محل نظر شرعي. يمكنك تعطيلها بـ <code>bisharat: { disabled: ['halaqa'] }</code>.</span><span data-l="en">Bishara 17 (halaqa) says “in one of the houses of Allah”, so remote circles are a matter of scholarly consideration. You can switch it off with <code>bisharat: { disabled: ['halaqa'] }</code>.</span></p>
+  </div>
+</section>
+
+<section class="band" id="integrate" aria-labelledby="intTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="intTitle"><span data-l="ar">التضمين</span><span data-l="en">Integration</span></h2>
+      <p><span data-l="ar">ثلاث خطوات، ثم تعرض للمتعلّم ما يعيده المحرّك.</span><span data-l="en">Three steps, then show the learner whatever the engine returns.</span></p>
+    </div>
+    <ol class="steps">
+      <li><b><span data-l="ar">ثبّت أو اطلب مفتاحًا</span><span data-l="en">Install, or request a key</span></b><span data-l="ar">الحزمة تعمل محليًا بلا خادم. والواجهة المستضافة تحتاج مفتاحًا.</span><span data-l="en">The package runs locally with no server. The hosted API needs a key.</span></li>
+      <li><b><span data-l="ar">أرسل الأحداث</span><span data-l="en">Send events</span></b><span data-l="ar">عند فتح المصحف، وإتمام القراءة أو المراجعة أو الدرس، وتحديد الورد.</span><span data-l="en">When the mushaf opens, when reading, review or a lesson completes, and when the wird is set.</span></li>
+      <li><b><span data-l="ar">اعرض الاعترافات</span><span data-l="en">Show recognitions</span></b><span data-l="ar">كل حدث يعيد قائمة رسائل جاهزة للعرض، ومعها التقدّم متى طلبته.</span><span data-l="en">Each event returns ready-to-show messages, and progress whenever you ask.</span></li>
+    </ol>
+
+    <div class="tabs">
+      <div role="tablist" aria-label="Integration options" id="tablist">
+        <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="true" tabindex="0">npm</button>
+        <button role="tab" id="t-script" aria-controls="p-script" aria-selected="false" tabindex="-1">&lt;script&gt;</button>
+        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">REST</button>
+      </div>
+      <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0">
+<pre><code>npm i @tajweedoo/mutanafisoon
+
+import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
+
+const engine = createMutanafisoon({
+  storage: new LocalStorageAdapter(),
+  timeZone: 'Africa/Cairo',
+  locale: 'ar',
+});
+
+await engine.track({ learnerId: 'u_7f3a', type: 'wird.set', wird: { amount: 5, unit: 'ayat' } });
+const shown = await engine.track({ learnerId: 'u_7f3a', type: 'reading.completed', ref: '2:1-5' });
+<span class="c">// shown → [{ type: 'points', message: '+1 نقطة — فتح المصحف' }, { type: 'wird-kept', … }, …]</span>
+const progress = await engine.getProgress('u_7f3a');</code></pre>
+      </div>
+      <div role="tabpanel" id="p-script" aria-labelledby="t-script" tabindex="0" hidden>
+<pre><code>&lt;script src="https://unpkg.com/@tajweedoo/mutanafisoon@0.1.0/dist/mutanafisoon.global.js"&gt;&lt;/script&gt;
+&lt;mutanafisoon-card id="card"&gt;&lt;/mutanafisoon-card&gt;
+&lt;script&gt;
+  const engine = Mutanafisoon.createMutanafisoon({
+    storage: new Mutanafisoon.LocalStorageAdapter(),
+  });
+  engine.track({ learnerId: 'u_7f3a', type: 'reading.completed', ref: '67' })
+    .then(() =&gt; engine.getProgress('u_7f3a'))
+    .then((p) =&gt; { document.getElementById('card').progress = p; });
+&lt;/script&gt;</code></pre>
+      </div>
+      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0" hidden>
+<pre><code>curl -X POST "$MTN_API/v1/events" \
+  -H "Authorization: Bearer $MTN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"timeZone":"Africa/Cairo","events":[
+        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
+      ]}'
+
+curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
+  -H "Authorization: Bearer $MTN_KEY"</code></pre>
+        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="vh"><span data-l="ar">أنواع الأحداث</span><span data-l="en">Event types</span></caption>
+        <thead><tr>
+          <th scope="col"><span data-l="ar">الحدث</span><span data-l="en">Event</span></th>
+          <th scope="col"><span data-l="ar">الحقول</span><span data-l="en">Fields</span></th>
+          <th scope="col"><span data-l="ar">الأثر</span><span data-l="en">Effect</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><code>mushaf.opened</code></td><td>—</td><td><span data-l="ar">+1 مرة يوميًا</span><span data-l="en">+1 once a day</span></td></tr>
+          <tr><td><code>reading.completed</code></td><td><code>ref?</code> <code>pages?</code> <code>minutes?</code> <code>mode?</code></td><td><span data-l="ar">يحتسب الورد والختمة وإتمام السور، ويطلق بشارات الأوقات</span><span data-l="en">Counts toward the wird, the khatma and surah completion; triggers time-based bisharat</span></td></tr>
+          <tr><td><code>wird.set</code></td><td><code>wird: {amount, unit}</code></td><td><span data-l="ar">يحفظ ورد المتعلّم (آيات أو صفحات أو دقائق)</span><span data-l="en">Saves the learner's wird (ayat, pages or minutes)</span></td></tr>
+          <tr><td><code>review.completed</code></td><td><code>ref?</code></td><td><span data-l="ar">مثل القراءة، و+2 مرة يوميًا، وبشارة التعاهد</span><span data-l="en">Like reading, plus +2 once a day and its bishara</span></td></tr>
+          <tr><td><code>lesson.completed</code></td><td>—</td><td><span data-l="ar">+2 مرة يوميًا، وبشارة التعلّم</span><span data-l="en">+2 once a day and its bishara</span></td></tr>
+          <tr><td><code>practice.completed</code></td><td><code>struggled?</code> <code>corrections?</code></td><td><span data-l="ar">بشارة المشقة عند التعثّر أو 3 تصحيحات فأكثر</span><span data-l="en">The struggle bishara when struggling or with 3+ corrections</span></td></tr>
+          <tr><td><code>memorization.verified</code></td><td><code>ref</code></td><td><span data-l="ar">بشارة حفظ العشر الأوائل أو الأواخر من الكهف</span><span data-l="en">The bishara for memorising the first or last ten ayat of al-Kahf</span></td></tr>
+          <tr><td><code>halaqa.attended</code></td><td><code>groupId?</code></td><td><span data-l="ar">بشارة الحلقة (يمكن تعطيلها)</span><span data-l="en">The halaqa bishara (can be switched off)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="key" aria-labelledby="keyTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="keyTitle"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></h2>
+      <p><span data-l="ar">الحزمة لا تحتاج مفتاحًا. المفتاح للواجهة المستضافة فقط، ونراجع كل طلب يدويًا ونردّ على بريدك.</span><span data-l="en">The package needs no key. Keys are for the hosted API only; we review each request by hand and reply by email.</span></p>
+    </div>
+    <form class="form" id="keyForm" novalidate>
+      <div class="field">
+        <label for="f-name"><span data-l="ar">الاسم</span><span data-l="en">Name</span></label>
+        <input id="f-name" name="name" required maxlength="120" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="f-email"><span data-l="ar">البريد الإلكتروني</span><span data-l="en">Email</span></label>
+        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="f-org"><span data-l="ar">الجهة</span><span data-l="en">Organization</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
+        <input id="f-org" name="organization" maxlength="160" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="f-app"><span data-l="ar">اسم التطبيق</span><span data-l="en">App name</span></label>
+        <input id="f-app" name="appName" required maxlength="120">
+      </div>
+      <div class="field">
+        <label for="f-url"><span data-l="ar">رابط التطبيق</span><span data-l="en">App URL</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
+        <input id="f-url" name="appUrl" type="url" maxlength="300" placeholder="https://">
+      </div>
+      <div class="field">
+        <label for="f-platform"><span data-l="ar">المنصة</span><span data-l="en">Platform</span></label>
+        <select id="f-platform" name="platform" required>
+          <option value="web" data-ar="ويب" data-en="Web">ويب</option>
+          <option value="ios" data-ar="iOS" data-en="iOS">iOS</option>
+          <option value="android" data-ar="أندرويد" data-en="Android">أندرويد</option>
+          <option value="multi" data-ar="أكثر من منصة" data-en="Several platforms">أكثر من منصة</option>
+          <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-users"><span data-l="ar">عدد المستخدمين التقريبي</span><span data-l="en">Approximate users</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
+        <select id="f-users" name="usersEstimate">
+          <option value="" data-ar="—" data-en="—">—</option>
+          <option value="<1k" data-ar="أقل من ألف" data-en="Under 1,000">أقل من ألف</option>
+          <option value="1k-10k" data-ar="من ألف إلى 10 آلاف" data-en="1,000–10,000">من ألف إلى 10 آلاف</option>
+          <option value="10k-100k" data-ar="من 10 آلاف إلى 100 ألف" data-en="10,000–100,000">من 10 آلاف إلى 100 ألف</option>
+          <option value=">100k" data-ar="أكثر من 100 ألف" data-en="Over 100,000">أكثر من 100 ألف</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="f-use"><span data-l="ar">كيف ستستعمله؟</span><span data-l="en">How will you use it?</span></label>
+        <textarea id="f-use" name="useCase" required minlength="20" maxlength="2000" aria-describedby="f-use-hint"></textarea>
+        <span class="hint" id="f-use-hint"><span data-l="ar">من 20 إلى 2000 حرف. صف تطبيقك والأحداث التي سترسلها.</span><span data-l="en">20 to 2000 characters. Describe your app and the events you will send.</span></span>
+      </div>
+      <div class="vh" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="form-foot">
+        <button class="btn btn-solid" type="submit" id="submitBtn"><span data-l="ar">أرسل الطلب</span><span data-l="en">Send request</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-l="ar">متنافسون، مشروع مفتوح المصدر من تجويدوو.</span><span data-l="en">Mutanafisoon, an open-source project by Tajweedoo.</span></span>
+    <span><span data-l="ar">لا لوحة صدارة. التنافس هنا بين المرء ونفسه.</span><span data-l="en">No leaderboard. The only competition is with yourself.</span></span>
+  </div>
+</footer>
+
+<script src="mutanafisoon.global.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.Mutanafisoon;
+  var root = document.documentElement;
+  var T = {
+    ar: {
+      toggle: 'English', toggleLang: 'en', ring: 'ورد اليوم', done: 'وُفّي',
+      ayat: function (n) { return n + ' آيات'; }, run: function (n) { return n === 0 ? '0' : n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : (n >= 3 && n <= 10 ? n + ' أيام' : n + ' يومًا'); },
+      days: function (n) { return String(n); }, noMedals: 'لا أوسمة بعد', empty: 'اضغط زرًّا لترى ما يعيده المحرّك.',
+      day: 'اليوم', kinds: { points: 'نقاط', 'wird-kept': 'ورد', istidrak: 'استدراك', medal: 'وسام', 'welcome-back': 'عودة', 'surah-complete': 'سورة', khatma: 'ختمة', bishara: 'بشارة' },
+      nothing: 'لا جديد. النقاط لكل سبب مرة في اليوم.', source: 'المصدر', takhrij: 'التخريج:',
+      off: 'استقبال الطلبات غير مفعّل بعد. عد قريبًا أو تواصل مع تجويدوو.',
+      sending: 'جارٍ الإرسال…', ok: 'وصل طلبك. سنراجعه ونرد على بريدك.',
+      invalid: 'راجع الحقول المطلوبة: الاسم، والبريد، واسم التطبيق، ووصف الاستعمال (20 حرفًا على الأقل).',
+      rate: 'أرسلت طلبات كثيرة من هذا الجهاز. حاول بعد ساعة.', net: 'تعذّر الوصول إلى الخادم. تحقق من اتصالك وأعد المحاولة.',
+      when: { 'daily-reading': 'أول قراءة في اليوم', 'wird-kept-week': 'كل سبعة أيام محفوظة', review: 'بعد مراجعة', struggle: 'عند المشقة في القراءة', lesson: 'بعد درس', 'surah-complete': 'عند إتمام سورة', zahrawain: 'إتمام البقرة أو آل عمران', 'baqarah-house': 'إتمام البقرة (بالتناوب)', 'khawatim-night': 'خواتيم البقرة ليلًا', 'kursi-bedtime': 'آية الكرسي قبل النوم', 'sajda-mulk-bedtime': 'السجدة والملك قبل النوم', mulk: 'إتمام سورة الملك', 'kahf-friday': 'الكهف يوم الجمعة', 'kahf-memorized': 'حفظ عشر من الكهف', ikhlas: 'سورة الإخلاص', qiyam: 'عشر آيات في القيام', halaqa: 'حضور حلقة' }
+    },
+    en: {
+      toggle: 'العربية', toggleLang: 'ar', ring: "Today's wird", done: 'Kept',
+      ayat: function (n) { return n + ' ayat'; }, run: function (n) { return n === 1 ? '1 day' : n + ' days'; },
+      days: function (n) { return String(n); }, noMedals: 'No medals yet', empty: 'Press a button to see what the engine returns.',
+      day: 'Day', kinds: { points: 'points', 'wird-kept': 'wird', istidrak: 'make-up', medal: 'medal', 'welcome-back': 'welcome', 'surah-complete': 'surah', khatma: 'khatma', bishara: 'bishara' },
+      nothing: 'Nothing new. Each kind of point is given once a day.', source: 'Source', takhrij: 'Takhrij:',
+      off: 'Key requests are not open yet. Check back soon or contact Tajweedoo.',
+      sending: 'Sending…', ok: 'Request received. We will review it and reply by email.',
+      invalid: 'Check the required fields: name, email, app name, and how you will use it (at least 20 characters).',
+      rate: 'Too many requests from this device. Try again in an hour.', net: 'Could not reach the server. Check your connection and try again.',
+      when: { 'daily-reading': 'First reading of the day', 'wird-kept-week': 'Every seven kept days', review: 'After a review', struggle: 'When reading is hard', lesson: 'After a lesson', 'surah-complete': 'On completing a surah', zahrawain: 'Completing al-Baqarah or Al Imran', 'baqarah-house': 'Completing al-Baqarah (alternating)', 'khawatim-night': 'Last ayat of al-Baqarah at night', 'kursi-bedtime': 'Ayat al-Kursi at bedtime', 'sajda-mulk-bedtime': 'As-Sajdah and al-Mulk at bedtime', mulk: 'Completing al-Mulk', 'kahf-friday': 'Al-Kahf on Friday', 'kahf-memorized': 'Memorising ten of al-Kahf', ikhlas: 'Surat al-Ikhlas', qiyam: 'Ten ayat in night prayer', halaqa: 'Attending a halaqa' }
+    }
+  };
+
+  /* ------------------------------------------------------------- language */
+  function storedLang() { try { return localStorage.getItem('mtn-lang'); } catch (e) { return null; } }
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ar') return q;
+    var s = storedLang();
+    return s === 'en' ? 'en' : 'ar';
+  }
+  var lang = initialLang();
+  var langBtn = document.getElementById('langBtn');
+
+  function applyLang(l) {
+    lang = l;
+    root.lang = l;
+    root.dir = l === 'en' ? 'ltr' : 'rtl';
+    langBtn.textContent = T[l].toggle;
+    langBtn.lang = T[l].toggleLang;
+    document.querySelectorAll('option[data-ar]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
+    renderBisharat();
+    resetDemo();
+    if (!apiBase()) setStatus('off', T[l].off);
+    else if (statusEl.className.indexOf('off') === -1) setStatus('', '');
+  }
+  langBtn.addEventListener('click', function () {
+    var next = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('mtn-lang', next); } catch (e) {}
+    var u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.set('lang', next); history.replaceState(null, '', u); }
+    applyLang(next);
+  });
+
+  /* ----------------------------------------------------------------- demo */
+  var LEARNER = 'demo_learner';
+  var engine, storage, now, pointer, logEl = document.getElementById('log');
+  var C = 2 * Math.PI * 42;
+
+  function makeDate(day, hour) {
+    var d = new Date(Date.UTC(2026, 10, 1 + day, hour, 0, 0));
+    return d;
+  }
+  var dayIdx = 0;
+
+  function resetDemo() {
+    if (!M) return;
+    storage = new M.MemoryStorage();
+    dayIdx = 0;
+    now = makeDate(dayIdx, 8);
+    pointer = M.toGlobal(2, 1);
+    engine = M.createMutanafisoon({ storage: storage, timeZone: 'UTC', locale: lang, bisharat: { perDay: 3 }, now: function () { return now; } });
+    logEl.innerHTML = '';
+    var li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = T[lang].empty;
+    logEl.appendChild(li);
+    engine.track({ learnerId: LEARNER, type: 'wird.set', wird: { amount: 5, unit: 'ayat' } }).then(refresh);
+  }
+
+  function rangeRef(n) {
+    var total = M.TOTAL_AYAT;
+    if (pointer + n - 1 >= total) pointer = 0;
+    var a = M.fromGlobal(pointer), b = M.fromGlobal(pointer + n - 1);
+    pointer += n;
+    return a.surah + ':' + a.ayah + '-' + b.surah + ':' + b.ayah;
+  }
+
+  function clockText() {
+    var iso = now.toISOString();
+    return T[lang].day + ' ' + (dayIdx + 1) + ' · ' + iso.slice(11, 16);
+  }
+
+  function refresh() {
+    return engine.getProgress(LEARNER).then(function (p) {
+      var pct = Math.round(p.today.wirdProgress * 100);
+      document.getElementById('ringBar').setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(2));
+      document.getElementById('ringPct').textContent = p.today.wirdDone ? T[lang].done : pct + '%';
+      document.getElementById('ring').setAttribute('aria-label', T[lang].ring + ': ' + pct + '%');
+      document.getElementById('fPoints').textContent = lang === 'en' ? M.formatPointsEn(p.points) : M.formatPointsAr(p.points);
+      document.getElementById('fWird').textContent = T[lang].ayat(p.wird.amount);
+      document.getElementById('fRun').textContent = T[lang].run(p.mudawama.currentRun);
+      document.getElementById('fKept').textContent = String(p.mudawama.keptDays);
+      document.getElementById('clock').textContent = clockText();
+      var ul = document.getElementById('medals');
+      ul.innerHTML = '';
+      if (!p.medals.length) {
+        var none = document.createElement('li'); none.className = 'none'; none.textContent = T[lang].noMedals; ul.appendChild(none);
+      }
+      p.medals.forEach(function (m) {
+        var li = document.createElement('li'); li.textContent = m.title; li.title = m.description; ul.appendChild(li);
+      });
+    });
+  }
+
+  function logRecs(recs) {
+    var first = logEl.querySelector('.empty');
+    if (first) first.remove();
+    var frag = document.createDocumentFragment();
+    var stamp = document.createElement('li');
+    stamp.className = 'new';
+    var dayEl = document.createElement('span');
+    dayEl.className = 'day';
+    dayEl.textContent = clockText();
+    stamp.appendChild(dayEl);
+    if (!recs.length) {
+      stamp.appendChild(document.createTextNode(T[lang].nothing));
+      frag.appendChild(stamp);
+    } else {
+      frag.appendChild(stamp);
+      stamp.remove();
+      recs.forEach(function (r, i) {
+        var li = document.createElement('li');
+        li.className = 'new' + (r.type === 'medal' ? ' medal-row' : '');
+        if (i === 0) li.appendChild(dayEl);
+        var k = document.createElement('span');
+        k.className = 'k';
+        k.textContent = T[lang].kinds[r.type] || r.type;
+        if (r.type === 'bishara') {
+          var d = document.createElement('details');
+          d.lang = 'ar'; d.dir = 'rtl';
+          var s = document.createElement('summary');
+          s.appendChild(k);
+          s.appendChild(document.createTextNode(r.message));
+          d.appendChild(s);
+          var src = document.createElement('div');
+          src.className = 'src';
+          var h = document.createElement('p'); h.style.margin = '0 0 4px'; h.textContent = r.hadith;
+          var t = document.createElement('p'); t.style.margin = '0 0 4px'; t.textContent = 'التخريج: ' + r.takhrij;
+          var a = document.createElement('a'); a.href = r.sourceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'المصدر';
+          src.appendChild(h); src.appendChild(t); src.appendChild(a);
+          d.appendChild(src);
+          li.appendChild(d);
+        } else {
+          li.appendChild(k);
+          li.appendChild(document.createTextNode(r.message));
+        }
+        frag.appendChild(li);
+      });
+    }
+    logEl.insertBefore(frag, logEl.firstChild);
+    logEl.scrollTop = 0;
+  }
+
+  function run(event) {
+    return engine.track(Object.assign({ learnerId: LEARNER }, event))
+      .then(function (r) { logRecs(r); return refresh(); })
+      .catch(function (e) { logRecs([{ type: 'points', message: String(e && e.message || e) }]); });
+  }
+
+  var queue = Promise.resolve();
+  document.querySelector('.actions').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || !engine) return;
+    var act = btn.getAttribute('data-act');
+    queue = queue.then(function () {
+      switch (act) {
+        case 'open': return run({ type: 'mushaf.opened' });
+        case 'read5': return run({ type: 'reading.completed', ref: rangeRef(5) });
+        case 'read10': return run({ type: 'reading.completed', ref: rangeRef(10) });
+        case 'kursi':
+          if (now.getUTCHours() < 22) now = makeDate(dayIdx, 22);
+          return run({ type: 'reading.completed', ref: '2:255', mode: 'bedtime' });
+        case 'mulk': return run({ type: 'reading.completed', ref: '67' });
+        case 'next':
+          dayIdx += 1; now = makeDate(dayIdx, 8);
+          return refresh();
+
+      }
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () { resetDemo(); });
+
+  /* ------------------------------------------------------------- bisharat */
+  function renderBisharat() {
+    var ol = document.getElementById('bisList');
+    ol.innerHTML = '';
+    if (!M) return;
+    M.BISHARAT.slice().sort(function (a, b) { return a.row - b.row; }).forEach(function (b) {
+      var li = document.createElement('li');
+      var d = document.createElement('details');
+      var s = document.createElement('summary');
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = String(b.row);
+      var m = document.createElement('span'); m.className = 'msg'; m.textContent = b.message.split('{surah}').join('البقرة');
+      var w = document.createElement('span'); w.className = 'when';
+      w.lang = lang; w.dir = lang === 'en' ? 'ltr' : 'rtl';
+      w.textContent = T[lang].when[b.trigger] || b.trigger;
+      var plus = document.createElement('span'); plus.className = 'plus'; plus.setAttribute('aria-hidden', 'true');
+      w.appendChild(plus);
+      s.appendChild(n); s.appendChild(m); s.appendChild(w);
+      var body = document.createElement('div'); body.className = 'body';
+      var h = document.createElement('p'); h.className = 'hadith'; h.textContent = b.hadith;
+      var t = document.createElement('p'); t.className = 'tk';
+      t.appendChild(document.createTextNode('التخريج: ' + b.takhrij + ' · '));
+      var a = document.createElement('a'); a.href = b.sourceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'المصدر';
+      t.appendChild(a);
+      body.appendChild(h); body.appendChild(t);
+      d.appendChild(s); d.appendChild(body);
+      li.appendChild(d);
+      ol.appendChild(li);
+    });
+  }
+
+  /* ----------------------------------------------------------------- tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var rtl = root.dir === 'rtl', idx = null;
+      if (e.key === 'ArrowRight') idx = rtl ? i - 1 : i + 1;
+      else if (e.key === 'ArrowLeft') idx = rtl ? i + 1 : i - 1;
+      else if (e.key === 'Home') idx = 0;
+      else if (e.key === 'End') idx = tabs.length - 1;
+      if (idx === null) return;
+      e.preventDefault();
+      selectTab(tabs[(idx + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ----------------------------------------------------------------- form */
+  var form = document.getElementById('keyForm');
+  var statusEl = document.getElementById('formStatus');
+  function apiBase() {
+    var m = document.querySelector('meta[name="mtn-api"]');
+    var v = m ? (m.getAttribute('content') || '').trim() : '';
+    return v.replace(/\/+$/, '');
+  }
+  function setStatus(kind, text) {
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    statusEl.textContent = text;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var base = apiBase();
+    if (!base) { setStatus('off', T[lang].off); return; }
+    if (!form.checkValidity()) {
+      setStatus('err', T[lang].invalid);
+      var bad = form.querySelector(':invalid'); if (bad) bad.focus();
+      return;
+    }
+    var fd = new FormData(form);
+    var body = {
+      name: fd.get('name'), email: fd.get('email'), organization: fd.get('organization') || undefined,
+      appName: fd.get('appName'), appUrl: fd.get('appUrl') || undefined, platform: fd.get('platform'),
+      usersEstimate: fd.get('usersEstimate') || undefined, useCase: fd.get('useCase'),
+      locale: lang, website: fd.get('website') || ''
+    };
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    setStatus('', T[lang].sending);
+    fetch(base + '/v1/key-requests', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); return; }
+        if (res.status === 429) { setStatus('err', T[lang].rate); return; }
+        var msg = data && data.error && data.error.message;
+        var generic = lang === 'ar'
+          ? 'تعذّر قبول الطلب الآن (خطأ ' + res.status + '). حاول لاحقًا.'
+          : 'The server could not accept the request (error ' + res.status + '). Please try again later.';
+        setStatus('err', msg ? T[lang].invalid + ' (' + msg + ')' : generic);
+      });
+    }).catch(function () { setStatus('err', T[lang].net); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>

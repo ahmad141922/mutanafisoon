@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="mtn-api" content="">
+<title>إدارة متنافسون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfbf8;--ink:#15211e;--lapis:#24418f;--muted:#56625e;--line:rgba(21,33,30,.14);--wash:#f1f3f7;--danger:#8a2a1c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Noto Naskh Arabic",serif;margin:0}
+h1{font-size:26px}
+h2{font-size:20px;margin-bottom:12px}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 18px 64px}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:2px;border-radius:4px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+@media (max-width:700px){.conn{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;min-width:0}
+input,select,textarea{font:15px inherit;font-family:inherit;color:var(--ink);border:1px solid rgba(21,33,30,.25);border-radius:8px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+input.ltr{direction:ltr;text-align:left}
+button{font:500 14px "IBM Plex Sans Arabic",system-ui,sans-serif;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--lapis);background:var(--lapis);color:#fff}
+button.ghost{background:#fff;color:var(--lapis)}
+button.danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+button:disabled{opacity:.55;cursor:default}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 0;overflow-x:auto}
+.tabs button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 14px}
+.tabs button[aria-selected=true]{color:var(--lapis);border-bottom-color:var(--lapis)}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:8px;font-size:14px}
+.msg:empty{display:none}
+.msg.err{background:#f8ecea;color:var(--danger)}
+.msg.ok{background:#e8f1ec;color:#1d4d37}
+.list{list-style:none;margin:0;padding:0}
+.req{border-bottom:1px solid var(--line);padding:16px 0}
+.req:last-child{border-bottom:0}
+.req h3{margin:0 0 4px;font-size:17px}
+.meta{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta span{overflow-wrap:anywhere}
+.use{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}
+.row label{min-width:220px;flex:1}
+.key{margin-top:12px;padding:14px;border:2px solid var(--lapis);border-radius:10px;background:var(--wash)}
+.key code{display:block;font:14px var(--mono);direction:ltr;text-align:left;overflow-wrap:anywhere;background:#fff;padding:8px 10px;border-radius:6px;margin:8px 0}
+.empty{color:var(--muted);padding:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--paper)}
+.tw{overflow-x:auto}
+td code{font:13px var(--mono);direction:ltr;unicode-bidi:isolate}
+.badge{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.badge.off{color:var(--danger);border-color:var(--danger)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>إدارة متنافسون</h1>
+  <p style="color:var(--muted);margin:4px 0 0">طلبات المفاتيح والتطبيقات. الرمز يُحفظ في هذه الجلسة فقط (sessionStorage).</p>
+
+  <form class="box conn" id="conn">
+    <label>عنوان الواجهة
+      <input id="api" class="ltr" type="url" required placeholder="https://mutanafisoon.example.workers.dev" autocomplete="off">
+    </label>
+    <label>رمز الإدارة
+      <input id="token" class="ltr" type="password" required minlength="24" autocomplete="off">
+    </label>
+    <div style="display:flex;gap:8px">
+      <button type="submit">اتصل</button>
+      <button type="button" class="ghost" id="forget">انسَ الرمز</button>
+    </div>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <div class="tabs" role="tablist" aria-label="الحالات" id="tabs">
+    <button role="tab" data-tab="pending" aria-selected="true">قيد المراجعة</button>
+    <button role="tab" data-tab="approved" aria-selected="false" tabindex="-1">مقبولة</button>
+    <button role="tab" data-tab="rejected" aria-selected="false" tabindex="-1">مرفوضة</button>
+    <button role="tab" data-tab="apps" aria-selected="false" tabindex="-1">التطبيقات</button>
+  </div>
+  <section class="box" id="panel" role="tabpanel" aria-live="polite"></section>
+</main>
+
+<datalist id="zones">
+  <option value="Africa/Cairo"></option>
+  <option value="Asia/Riyadh"></option>
+  <option value="Asia/Dubai"></option>
+  <option value="Asia/Kuwait"></option>
+  <option value="Asia/Qatar"></option>
+  <option value="Asia/Amman"></option>
+  <option value="Asia/Baghdad"></option>
+  <option value="Africa/Casablanca"></option>
+  <option value="Africa/Algiers"></option>
+  <option value="Africa/Tunis"></option>
+  <option value="Asia/Karachi"></option>
+  <option value="Asia/Jakarta"></option>
+  <option value="Asia/Kuala_Lumpur"></option>
+  <option value="Europe/Istanbul"></option>
+  <option value="Europe/London"></option>
+  <option value="America/New_York"></option>
+  <option value="UTC"></option>
+</datalist>
+
+<script>
+(function () {
+  'use strict';
+  var S = sessionStorage;
+  var apiEl = document.getElementById('api');
+  var tokEl = document.getElementById('token');
+  var msgEl = document.getElementById('msg');
+  var panel = document.getElementById('panel');
+  var current = 'pending';
+
+  function meta() {
+    var m = document.querySelector('meta[name="mtn-api"]');
+    return m ? (m.getAttribute('content') || '').trim() : '';
+  }
+  try {
+    apiEl.value = S.getItem('mtn-admin-api') || meta();
+    tokEl.value = S.getItem('mtn-admin-token') || '';
+  } catch (e) { apiEl.value = meta(); }
+
+  function base() { return apiEl.value.trim().replace(/\/+$/, ''); }
+  function say(kind, text) { msgEl.className = 'msg' + (kind ? ' ' + kind : ''); msgEl.textContent = text || ''; }
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'class') n.className = props[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), props[k]);
+      else n.setAttribute(k, props[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function api(method, path, body) {
+    if (!base() || !tokEl.value) return Promise.reject(new Error('أدخل عنوان الواجهة ورمز الإدارة أولًا.'));
+    return fetch(base() + path, {
+      method: method,
+      headers: Object.assign({ authorization: 'Bearer ' + tokEl.value }, body ? { 'content-type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok) {
+          var e = data && data.error;
+          throw new Error((e && e.message) || ('HTTP ' + res.status));
+        }
+        return data;
+      });
+    }, function () { throw new Error('تعذّر الوصول إلى الواجهة. تحقق من العنوان والاتصال.'); });
+  }
+  function fmt(iso) { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } }
+
+  document.getElementById('conn').addEventListener('submit', function (e) {
+    e.preventDefault();
+    try { S.setItem('mtn-admin-api', base()); S.setItem('mtn-admin-token', tokEl.value); } catch (x) {}
+    load();
+  });
+  document.getElementById('forget').addEventListener('click', function () {
+    try { S.removeItem('mtn-admin-token'); } catch (x) {}
+    tokEl.value = '';
+    panel.textContent = '';
+    say('ok', 'نُسي الرمز من هذه الجلسة.');
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    current = tab.getAttribute('data-tab');
+    if (focus) tab.focus();
+    load();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowLeft') j = i + 1; else if (e.key === 'ArrowRight') j = i - 1;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+      if (j === null) return;
+      e.preventDefault();
+      select(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+
+  function load() {
+    say('', '');
+    if (!base() || !tokEl.value) { panel.textContent = 'أدخل عنوان الواجهة ورمز الإدارة ثم اضغط «اتصل».'; return; }
+    panel.textContent = 'جارٍ التحميل…';
+    if (current === 'apps') return loadApps();
+    api('GET', '/v1/admin/key-requests?status=' + encodeURIComponent(current)).then(function (d) {
+      panel.textContent = '';
+      var reqs = (d && d.requests) || [];
+      if (!reqs.length) { panel.appendChild(el('p', { class: 'empty', text: 'لا طلبات في هذه الحالة.' })); return; }
+      var ul = el('ul', { class: 'list' });
+      reqs.forEach(function (r) { ul.appendChild(requestItem(r)); });
+      panel.appendChild(ul);
+    }).catch(function (e) { panel.textContent = ''; say('err', e.message); });
+  }
+
+  function requestItem(r) {
+    var li = el('li', { class: 'req' });
+    li.appendChild(el('h3', { text: (r.appName || '—') + ' — ' + (r.name || '') }));
+    li.appendChild(el('div', { class: 'meta' }, [
+      el('span', { text: r.email || '', dir: 'ltr' }),
+      r.organization ? el('span', { text: r.organization }) : null,
+      r.appUrl ? el('span', { text: r.appUrl, dir: 'ltr' }) : null,
+      el('span', { text: 'المنصة: ' + (r.platform || '—') }),
+      el('span', { text: 'المستخدمون: ' + (r.usersEstimate || '—') }),
+      el('span', { text: 'اللغة: ' + (r.locale || '—') }),
+      el('span', { text: 'أُرسل: ' + fmt(r.createdAt) }),
+      r.decidedAt ? el('span', { text: 'قُرّر: ' + fmt(r.decidedAt) }) : null,
+      r.appId ? el('span', { text: 'التطبيق: ' + r.appId, dir: 'ltr' }) : null
+    ]));
+    li.appendChild(el('p', { class: 'use', text: r.useCase || '' }));
+    if (r.status === 'pending') {
+      var zid = 'tz-' + r.id;
+      var tz = el('input', { id: zid, class: 'ltr', list: 'zones', value: 'Africa/Cairo', required: 'required' });
+      var out = el('div');
+      var approve = el('button', { type: 'button', text: 'وافق وأنشئ مفتاحًا', onclick: function () {
+        approve.disabled = reject.disabled = true;
+        api('POST', '/v1/admin/key-requests/' + encodeURIComponent(r.id) + '/approve', { timeZone: tz.value.trim() || 'UTC' })
+          .then(function (d) { showKey(out, d); say('ok', 'تمت الموافقة.'); })
+          .catch(function (e) { approve.disabled = reject.disabled = false; say('err', e.message); });
+      } });
+      var reject = el('button', { type: 'button', class: 'danger', text: 'ارفض', onclick: function () {
+        if (!confirm('رفض طلب «' + (r.appName || '') + '»؟')) return;
+        approve.disabled = reject.disabled = true;
+        api('POST', '/v1/admin/key-requests/' + encodeURIComponent(r.id) + '/reject')
+          .then(function () { say('ok', 'رُفض الطلب.'); li.remove(); })
+          .catch(function (e) { approve.disabled = reject.disabled = false; say('err', e.message); });
+      } });
+      li.appendChild(el('div', { class: 'row' }, [el('label', { for: zid }, ['المنطقة الزمنية للتطبيق', tz]), approve, reject]));
+      li.appendChild(out);
+    }
+    return li;
+  }
+
+  function showKey(out, d) {
+    out.textContent = '';
+    var code = el('code', { text: d.apiKey || '' });
+    var copy = el('button', { type: 'button', class: 'ghost', text: 'انسخ المفتاح', onclick: function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(d.apiKey) : Promise.reject())
+        .then(function () { copy.textContent = 'نُسخ'; }, function () { copy.textContent = 'انسخه يدويًا'; });
+    } });
+    out.appendChild(el('div', { class: 'key', role: 'alert' }, [
+      el('strong', { text: 'هذا المفتاح يظهر مرة واحدة فقط.' }),
+      el('div', { text: 'انسخه الآن وأرسله لصاحب الطلب بطريقة آمنة. لا نحفظ إلا بصمته، ولا يمكن استرجاعه لاحقًا.' }),
+      code,
+      el('div', { class: 'meta' }, [
+        el('span', { text: 'التطبيق: ' + ((d.app && d.app.name) || '') }),
+        el('span', { text: 'المعرّف: ' + ((d.app && d.app.id) || ''), dir: 'ltr' }),
+        el('span', { text: 'المنطقة: ' + ((d.app && d.app.timeZone) || ''), dir: 'ltr' })
+      ]),
+      el('div', { class: 'row' }, [copy])
+    ]));
+  }
+
+  function loadApps() {
+    api('GET', '/v1/admin/apps').then(function (d) {
+      panel.textContent = '';
+      var apps = (d && d.apps) || [];
+      if (!apps.length) { panel.appendChild(el('p', { class: 'empty', text: 'لا تطبيقات بعد.' })); return; }
+      var tbody = el('tbody');
+      apps.forEach(function (a) {
+        var state = el('span', { class: 'badge' + (a.active ? '' : ' off'), text: a.active ? 'فعّال' : 'موقوف' });
+        var action = a.active ? el('button', { type: 'button', class: 'danger', text: 'أوقف المفتاح', onclick: function () {
+          if (!confirm('إيقاف مفتاح «' + a.name + '»؟ ستُرفض طلباته فورًا.')) return;
+          action.disabled = true;
+          api('POST', '/v1/admin/apps/' + encodeURIComponent(a.id) + '/revoke')
+            .then(function () { say('ok', 'أُوقف المفتاح.'); loadApps(); })
+            .catch(function (e) { action.disabled = false; say('err', e.message); });
+        } }) : null;
+        tbody.appendChild(el('tr', null, [
+          el('td', { text: a.name }),
+          el('td', null, [el('code', { text: (a.keyPrefix || '') + '…' })]),
+          el('td', null, [el('code', { text: a.timeZone || '' })]),
+          el('td', { text: fmt(a.createdAt) }),
+          el('td', { text: String(a.eventsLast30 == null ? '—' : a.eventsLast30) + ' / ' + String(a.eventsTotal == null ? '—' : a.eventsTotal) }),
+          el('td', null, [state]),
+          el('td', null, [action])
+        ]));
+      });
+      var head = el('thead', null, [el('tr', null, ['الاسم', 'المفتاح', 'المنطقة', 'أُنشئ', 'الأحداث (30 يومًا / الكل)', 'الحالة', ''].map(function (h) { return el('th', { scope: 'col', text: h }); }))]);
+      panel.appendChild(el('div', { class: 'tw' }, [el('table', null, [head, tbody])]));
+    }).catch(function (e) { panel.textContent = ''; say('err', e.message); });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "@tajweedoo/mutanafisoon",
+  "version": "0.1.0",
+  "description": "A light, open motivation layer for Quran apps: points for keeping the wird you set, mudawama, medals, and authenticated bisharat. No leaderboards.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/mutanafisoon.global.js",
+  "jsdelivr": "./dist/mutanafisoon.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui.d.ts",
+      "import": "./dist/ui.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./global": "./dist/mutanafisoon.global.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/browser.js",
+    "./dist/mutanafisoon.global.js"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && esbuild src/browser.ts --bundle --format=iife --global-name=Mutanafisoon --minify --target=es2019 --outfile=dist/mutanafisoon.global.js && node scripts/copy-landing.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "quran",
+    "motivation",
+    "gamification",
+    "wird",
+    "tajweed",
+    "habit"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.24.0",
+    "happy-dom": "^15.11.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

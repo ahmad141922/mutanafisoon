@@ -1,0 +1,65 @@
+# متنافسون · Mutanafisoon
+
+«وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ» (المطففين 26)
+
+طبقة تحفيز خفيفة ومفتوحة المصدر لتطبيقات القرآن. التنافس هنا بين المرء ونفسه: **لا لوحة صدارة**.
+
+A light, open motivation layer for Quran apps. The competition is with yourself: **no leaderboard**.
+
+- نقاط على **الوفاء بالورد الذي يحدده المتعلّم لنفسه**، لا على الكمية.
+- مداومة رحيمة: لا تنكسر إلا إن طال الغياب، واستدراك لما فات، وترحيب بعد العودة بلا لوم.
+- أوسمة لا تُسحب، وختمة تُتابَع بالمراجع فقط (لا يُرسل نص القرآن).
+- 17 بشارة من أحاديث مخرّجة، تظهر في وقتها (قبل النوم، الجمعة، الليل…)، بنصها وتخريجها ورابط مصدرها.
+
+## الأجزاء · Parts
+
+| | |
+| --- | --- |
+| `src/` | حزمة TypeScript بلا اعتمادات تشغيل (`@tajweedoo/mutanafisoon`) — browser / Node / React Native |
+| `api/` | واجهة مستضافة على Cloudflare Workers + D1 بمفاتيح API |
+| `landing/` | صفحة الهبوط (عربي/إنجليزي) بعرض حي للمحرّك، و`admin.html` للموافقة على طلبات المفاتيح |
+| `examples/` | React hook، ومحوّل AsyncStorage لـ React Native، وخادم Node يستعمل `createClient` |
+| `docs/` | [INTEGRATION.md](docs/INTEGRATION.md) · [API.md](docs/API.md) |
+
+## البدء السريع · Quick start
+
+```bash
+npm i @tajweedoo/mutanafisoon
+```
+
+```ts
+import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
+
+const engine = createMutanafisoon({ storage: new LocalStorageAdapter(), timeZone: 'Africa/Cairo', locale: 'ar' });
+await engine.track({ learnerId: 'u_7f3a', type: 'wird.set', wird: { amount: 5, unit: 'ayat' } });
+const recognitions = await engine.track({ learnerId: 'u_7f3a', type: 'reading.completed', ref: '2:1-5' });
+// → [{ type: 'points', message: '+1 نقطة — فتح المصحف' }, { type: 'wird-kept', … }, { type: 'bishara', id: 'harf', hadith, takhrij, sourceUrl }, …]
+```
+
+## الميثاق · Charter (enforced in code)
+
+1. لا رقم يُنسب إلى الأجر — أي label أو وسام فيه «حسنة/أجر/ثواب» أو hasanat/ajr/thawab يُرفض بـ `CharterError`.
+2. لا لوحة صدارة ولا مقارنة بين المستخدمين، لا في الحزمة ولا في الـ API.
+3. لا خصم نقاط، ولا سحب أوسمة، ولا رسائل تخويف.
+4. `maxGapDays ≥ 2`، وقيم النقاط ≥ 0.
+5. معرّفات مستعارة فقط، والمراجع لا النصوص، وحق المحو.
+6. وضعا «قبل النوم» و«القيام» باختيار المتعلّم.
+7. لا صناديق عشوائية ولا مكافآت متغيرة.
+
+## التطوير · Development
+
+```bash
+npm i
+npm test          # vitest: package + API (D1 mock on node:sqlite, Node ≥ 22.5)
+npm run typecheck
+npm run build     # dist/ + dist/mutanafisoon.global.js (copied to landing/)
+```
+
+Local API: `cd api && npm i && cp .dev.vars.example .dev.vars`, then
+`npx wrangler d1 execute mutanafisoon --local --file=schema.sql` and `npx wrangler dev`.
+On Windows with a long project path, add `--persist-to <short path>` to both commands (workerd's SQLite fails on paths > 260 chars).
+End-to-end check: `node api/scripts/smoke.mjs http://127.0.0.1:8787 <ADMIN_TOKEN>`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

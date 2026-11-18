@@ -1,0 +1,21 @@
+name = "mutanafisoon-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mutanafisoon"
+# Set after `npx wrangler d1 create mutanafisoon`.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# Comma-separated origins allowed to POST /v1/key-requests from a browser (the landing page).
+ALLOWED_ORIGINS = "http://localhost:4321"
+EVENTS_PER_MINUTE = "1200"
+WEBHOOK_INCLUDE_KEY = "false"
+
+# Secrets (never in this file):
+#   npx wrangler secret put ADMIN_TOKEN          (≥ 24 chars)
+#   npx wrangler secret put NOTIFY_WEBHOOK_URL   (optional, e.g. n8n)
+# For local dev put them in api/.dev.vars (git-ignored).
