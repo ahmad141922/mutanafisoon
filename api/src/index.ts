@@ -40,6 +40,10 @@ export interface Env {
   ADMIN_EMAIL?: string;
   PUBLIC_URL?: string;
   API_URL?: string;
+  /** Amazon SES (used when the Cloudflare EMAIL binding is absent): region var + IAM secrets. */
+  AWS_SES_REGION?: string;
+  AWS_ACCESS_KEY_ID?: string;
+  AWS_SECRET_ACCESS_KEY?: string;
 }
 
 interface App {

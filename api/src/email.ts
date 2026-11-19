@@ -3,6 +3,7 @@
  * Every attempt is written to `email_log`, so the admin can see what was sent and what failed.
  */
 import type { D1Database } from './d1.js';
+import { sesSender } from './ses.js';
 
 /** Minimal shape of the `send_email` binding used here. */
 export interface EmailBinding {
@@ -30,6 +31,19 @@ export interface EmailEnv {
   PUBLIC_URL?: string;
   /** Public API URL shown to developers (default https://mutanafisoon-api.tajweedoo.com). */
   API_URL?: string;
+  /** Amazon SES: region (var) and IAM credentials (secrets). Used when EMAIL is not bound. */
+  AWS_SES_REGION?: string;
+  AWS_ACCESS_KEY_ID?: string;
+  AWS_SECRET_ACCESS_KEY?: string;
+}
+
+/** Cloudflare's binding wins; otherwise Amazon SES when its credentials are set. */
+function senderFor(env: EmailEnv): EmailBinding | null {
+  if (env.EMAIL) return env.EMAIL;
+  if (env.AWS_SES_REGION && env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY) {
+    return sesSender({ region: env.AWS_SES_REGION, accessKeyId: env.AWS_ACCESS_KEY_ID, secretAccessKey: env.AWS_SECRET_ACCESS_KEY });
+  }
+  return null;
 }
 
 export interface EmailOutcome {
@@ -83,11 +97,12 @@ async function log(env: EmailEnv, mail: Mail, out: EmailOutcome): Promise<void> 
 
 async function deliver(env: EmailEnv, mail: Mail): Promise<EmailOutcome> {
   let out: EmailOutcome;
-  if (!env.EMAIL) {
+  const sender = senderFor(env);
+  if (!sender) {
     out = { status: 'not_configured', errorCode: 'NO_BINDING' };
   } else {
     try {
-      const res = await env.EMAIL.send({
+      const res = await sender.send({
         to: mail.to,
         from: { email: env.EMAIL_FROM || 'mutanafisoon@tajweedoo.com', name: 'متنافسون · Mutanafisoon' },
         subject: mail.subject,
