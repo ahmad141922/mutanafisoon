@@ -186,6 +186,75 @@ describe('admin', () => {
   });
 });
 
+describe('emails', () => {
+  type Sent = { to: string; subject: string; text?: string; html?: string; replyTo?: unknown; from: unknown };
+  function fakeEmail(fail?: string) {
+    const sent: Sent[] = [];
+    env.EMAIL = {
+      async send(m) {
+        if (fail) throw Object.assign(new Error('nope'), { code: fail });
+        sent.push(m as Sent);
+        return { messageId: `msg-${sent.length}` };
+      },
+    };
+    env.ADMIN_EMAIL = 'owner@example.com';
+    return sent;
+  }
+  const requestsWithEmails = async () =>
+    ((await (await call('GET', '/v1/admin/key-requests', { token: ADMIN })).json()) as {
+      requests: { id: string; emails: { kind: string; status: string; errorCode: string | null }[] }[];
+    }).requests;
+
+  it('notifies the admin of a new request, then emails the key on approval (logged as sent)', async () => {
+    const sent = fakeEmail();
+    const r = await call('POST', '/v1/key-requests', { body: { ...validRequest, name: '<b>X</b>' } });
+    await Promise.all(waits);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].to).toBe('owner@example.com');
+    expect(sent[0].html).toContain('&lt;b&gt;X&lt;/b&gt;');
+    expect(sent[0].html).not.toContain('<b>X</b>');
+    const { request } = (await r.json()) as { request: { id: string } };
+    const a = await call('POST', `/v1/admin/key-requests/${request.id}/approve`, { token: ADMIN, body: { timeZone: 'Africa/Cairo' } });
+    const out = (await a.json()) as { apiKey: string; email: { status: string; messageId: string } };
+    expect(out.email).toMatchObject({ status: 'sent', messageId: 'msg-2' });
+    expect(sent[1].to).toBe('dev@example.com');
+    expect(sent[1].text).toContain(out.apiKey);
+    expect(sent[1].subject).toContain('Quran Reader');
+    expect(sent[1].replyTo).toBe('owner@example.com');
+    const [req] = await requestsWithEmails();
+    expect(req.emails.map((e) => `${e.kind}:${e.status}`)).toEqual(['admin_new_request:sent', 'key_approved:sent']);
+    // The log never stores the key.
+    expect(JSON.stringify(env.DB.raw.prepare('SELECT * FROM email_log').all())).not.toContain(out.apiKey);
+  });
+
+  it('English requests get English emails; rejection is polite and logged', async () => {
+    const sent = fakeEmail();
+    const r = await call('POST', '/v1/key-requests', { body: { ...validRequest, locale: 'en' } });
+    const { request } = (await r.json()) as { request: { id: string } };
+    const rej = await call('POST', `/v1/admin/key-requests/${request.id}/reject`, { token: ADMIN });
+    expect(((await rej.json()) as { email: { status: string } }).email.status).toBe('sent');
+    const last = sent[sent.length - 1];
+    expect(last.subject).toMatch(/^About your Mutanafisoon request/);
+  });
+
+  it('records failures and missing configuration instead of hiding them', async () => {
+    fakeEmail('E_SENDER_DOMAIN_NOT_AVAILABLE');
+    const r = await call('POST', '/v1/key-requests', { body: validRequest });
+    await Promise.all(waits);
+    const { request } = (await r.json()) as { request: { id: string } };
+    const a = await call('POST', `/v1/admin/key-requests/${request.id}/approve`, { token: ADMIN, body: {} });
+    expect(a.status).toBe(201); // approval still succeeds; the key is shown to the admin
+    expect(((await a.json()) as { email: unknown }).email).toEqual({ status: 'failed', errorCode: 'E_SENDER_DOMAIN_NOT_AVAILABLE' });
+    delete env.EMAIL;
+    const r2 = await call('POST', '/v1/key-requests', { body: validRequest, headers: { 'cf-connecting-ip': '198.51.100.9' } });
+    await Promise.all(waits);
+    const { request: q2 } = (await r2.json()) as { request: { id: string } };
+    const reqs = await requestsWithEmails();
+    expect(reqs.find((x) => x.id === request.id)!.emails.map((e) => e.status)).toEqual(['failed', 'failed']);
+    expect(reqs.find((x) => x.id === q2.id)!.emails).toEqual([expect.objectContaining({ status: 'not_configured', errorCode: 'NO_BINDING' })]);
+  });
+});
+
 describe('showcase', () => {
   async function approvedWith(extra: Record<string, unknown>) {
     const r = await call('POST', '/v1/key-requests', { body: { ...validRequest, ...extra } });

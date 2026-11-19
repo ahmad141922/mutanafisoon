@@ -219,6 +219,11 @@ td code{font:13px var(--mono);direction:ltr;unicode-bidi:isolate}
       r.appId ? el('span', { text: 'التطبيق: ' + r.appId, dir: 'ltr' }) : null
     ]));
     li.appendChild(el('p', { class: 'use', text: r.useCase || '' }));
+    if (r.emails && r.emails.length) {
+      li.appendChild(el('div', { class: 'meta' }, r.emails.map(function (m) {
+        return el('span', { class: 'badge' + (m.status === 'sent' ? '' : ' off'), text: emailLine(m) });
+      })));
+    }
     if (r.status === 'pending') {
       var zid = 'tz-' + r.id;
       var tz = el('input', { id: zid, class: 'ltr', list: 'zones', value: 'Africa/Cairo', required: 'required' });
@@ -233,7 +238,7 @@ td code{font:13px var(--mono);direction:ltr;unicode-bidi:isolate}
         if (!confirm('رفض طلب «' + (r.appName || '') + '»؟')) return;
         approve.disabled = reject.disabled = true;
         api('POST', '/v1/admin/key-requests/' + encodeURIComponent(r.id) + '/reject')
-          .then(function () { say('ok', 'رُفض الطلب.'); li.remove(); })
+          .then(function (d) { say(d && d.email && d.email.status !== 'sent' ? 'err' : 'ok', 'رُفض الطلب. ' + emailLine(Object.assign({ kind: 'request_rejected' }, (d && d.email) || {}))); li.remove(); })
           .catch(function (e) { approve.disabled = reject.disabled = false; say('err', e.message); });
       } });
       li.appendChild(el('div', { class: 'row' }, [el('label', { for: zid }, ['المنطقة الزمنية للتطبيق', tz]), approve, reject]));
@@ -242,8 +247,21 @@ td code{font:13px var(--mono);direction:ltr;unicode-bidi:isolate}
     return li;
   }
 
+  var EMAIL_KIND = { admin_new_request: 'تنبيهك بالطلب', key_approved: 'إيميل المفتاح للمطوّر', request_rejected: 'إيميل الرفض للمطوّر' };
+  function emailLine(m) {
+    var what = EMAIL_KIND[m.kind] || m.kind || 'الإيميل';
+    if (m.status === 'sent') return what + ': اتبعت ✓';
+    if (m.status === 'not_configured') return what + ': الإرسال غير مفعّل';
+    if (m.status === 'failed') return what + ': فشل (' + (m.errorCode || 'خطأ') + ')';
+    return what + ': —';
+  }
+
   function showKey(out, d) {
     out.textContent = '';
+    var mailOk = d.email && d.email.status === 'sent';
+    var mailNote = el('div', { class: 'msg ' + (mailOk ? 'ok' : 'err'), text: d.email
+      ? (mailOk ? 'اتبعت المفتاح لإيميل المطوّر.' : emailLine(Object.assign({ kind: 'key_approved' }, d.email)) + ' — ابعته له بنفسك.')
+      : 'ابعته له بنفسك.' });
     var code = el('code', { text: d.apiKey || '' });
     var copy = el('button', { type: 'button', class: 'ghost', text: 'انسخ المفتاح', onclick: function () {
       (navigator.clipboard ? navigator.clipboard.writeText(d.apiKey) : Promise.reject())
@@ -258,7 +276,8 @@ td code{font:13px var(--mono);direction:ltr;unicode-bidi:isolate}
         el('span', { text: 'المعرّف: ' + ((d.app && d.app.id) || ''), dir: 'ltr' }),
         el('span', { text: 'المنطقة: ' + ((d.app && d.app.timeZone) || ''), dir: 'ltr' })
       ]),
-      el('div', { class: 'row' }, [copy])
+      el('div', { class: 'row' }, [copy]),
+      mailNote
     ]));
   }
 

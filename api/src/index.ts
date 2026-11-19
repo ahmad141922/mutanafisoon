@@ -5,6 +5,7 @@
 import { BISHARAT, VERSION, createMutanafisoon, isValidTimeZone, learnerIdProblem } from '../../src/index.js';
 import type { LearnerState, MutanafisoonEvent, Recognition, StorageAdapter } from '../../src/index.js';
 import type { D1Database, ExecutionContextLike } from './d1.js';
+import { notifyAdminNewRequest, sendKeyApproved, sendRequestRejected, type EmailBinding } from './email.js';
 import {
   HttpError,
   cleanText,
@@ -31,6 +32,14 @@ export interface Env {
   EVENTS_PER_MINUTE?: string;
   /** "true" to include the new API key in the approval webhook (default: never). */
   WEBHOOK_INCLUDE_KEY?: string;
+  /** Cloudflare Email Service binding (`send_email`). Without it, emails are logged as not_configured. */
+  EMAIL?: EmailBinding;
+  /** Sender address on an onboarded domain (var). */
+  EMAIL_FROM?: string;
+  /** Where new-request notifications go (secret). */
+  ADMIN_EMAIL?: string;
+  PUBLIC_URL?: string;
+  API_URL?: string;
 }
 
 interface App {
@@ -378,6 +387,12 @@ async function postKeyRequest(req: Request, env: Env, ctx: ExecutionContextLike)
     type: 'key_request.created',
     request: { id, createdAt, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale, showcase: !!showcase, logoUrl },
   });
+  // Notify the admin in the background; the requester's response never waits on email.
+  ctx.waitUntil(
+    notifyAdminNewRequest(env, { id, name, email, organization, appName, appUrl, platform, usersEstimate, useCase, locale, showcase: !!showcase }).catch(
+      () => undefined,
+    ),
+  );
   return json({ request: { id, status: 'pending' } }, 201);
 }
 
@@ -498,7 +513,23 @@ async function listKeyRequests(env: Env, url: URL): Promise<Response> {
     ? env.DB.prepare('SELECT * FROM key_requests WHERE status = ? ORDER BY created_at DESC LIMIT 200').bind(status)
     : env.DB.prepare('SELECT * FROM key_requests ORDER BY created_at DESC LIMIT 200');
   const { results } = await stmt.all<Record<string, unknown>>();
-  return json({ requests: results.map(requestOut) });
+  // Attach each request's email history so the admin can see what was sent and what failed.
+  const ids = results.map((r) => r.id as string);
+  const emails = new Map<string, Record<string, unknown>[]>();
+  if (ids.length) {
+    const { results: logs } = await env.DB.prepare(
+      `SELECT request_id, kind, status, error_code, created_at FROM email_log
+       WHERE request_id IN (${ids.map(() => '?').join(',')}) ORDER BY created_at`,
+    )
+      .bind(...ids)
+      .all<Record<string, unknown>>();
+    for (const l of logs) {
+      const list = emails.get(l.request_id as string) ?? [];
+      list.push({ kind: l.kind, status: l.status, errorCode: l.error_code ?? null, at: l.created_at });
+      emails.set(l.request_id as string, list);
+    }
+  }
+  return json({ requests: results.map((r) => ({ ...requestOut(r), emails: emails.get(r.id as string) ?? [] })) });
 }
 
 async function approveKeyRequest(req: Request, env: Env, ctx: ExecutionContextLike, id: string): Promise<Response> {
@@ -535,7 +566,14 @@ async function approveKeyRequest(req: Request, env: Env, ctx: ExecutionContextLi
     // Only ever over TLS.
     ...(env.WEBHOOK_INCLUDE_KEY === 'true' && env.NOTIFY_WEBHOOK_URL?.startsWith('https://') ? { apiKey: key } : {}),
   });
-  return json({ app: appOut(app!), apiKey: key }, 201);
+  // Email the key to the developer and report the outcome to the admin (who still sees the key once).
+  const email = await sendKeyApproved(
+    env,
+    { id, name: String(request.name), email: String(request.email), appName: String(request.app_name), locale: String(request.locale) },
+    key,
+    timeZone,
+  );
+  return json({ app: appOut(app!), apiKey: key, email }, 201);
 }
 
 async function rejectKeyRequest(env: Env, ctx: ExecutionContextLike, id: string): Promise<Response> {
@@ -549,7 +587,14 @@ async function rejectKeyRequest(env: Env, ctx: ExecutionContextLike, id: string)
   if (!request) throw new HttpError(404, 'not_found', 'No such key request');
   if ((res.meta.changes ?? 0) !== 1) throw new HttpError(409, 'already_decided', `Request is already ${request.status}`);
   await notify(env, ctx, { type: 'key_request.rejected', request: requestOut(request) });
-  return json({ request: requestOut(request) });
+  const email = await sendRequestRejected(env, {
+    id,
+    name: String(request.name),
+    email: String(request.email),
+    appName: String(request.app_name),
+    locale: String(request.locale),
+  });
+  return json({ request: requestOut(request), email });
 }
 
 async function listApps(env: Env): Promise<Response> {

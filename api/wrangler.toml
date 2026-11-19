@@ -13,13 +13,22 @@ binding = "DB"
 database_name = "mutanafisoon"
 database_id = "cb7ebe46-47e1-460b-90b2-594b2439de79"
 
+# Cloudflare Email Service (Email Sending). tajweedoo.com must be onboarded first:
+# Dashboard → Compute & AI → Email Service → Email Sending → Onboard Domain.
+[[send_email]]
+name = "EMAIL"
+
 [vars]
 # Comma-separated origins allowed to POST /v1/key-requests from a browser (the landing page).
 ALLOWED_ORIGINS = "https://mutanafisoon.tajweedoo.com,https://tajweedoo-mutanafisoon.amsf321.workers.dev,http://localhost:4321"
 EVENTS_PER_MINUTE = "1200"
+EMAIL_FROM = "mutanafisoon@tajweedoo.com"
+PUBLIC_URL = "https://mutanafisoon.tajweedoo.com"
+API_URL = "https://mutanafisoon-api.tajweedoo.com"
 WEBHOOK_INCLUDE_KEY = "false"
 
 # Secrets (never in this file):
 #   npx wrangler secret put ADMIN_TOKEN          (≥ 24 chars)
 #   npx wrangler secret put NOTIFY_WEBHOOK_URL   (optional, e.g. n8n)
+#   npx wrangler secret put ADMIN_EMAIL          (where new-request notifications go)
 # For local dev put them in api/.dev.vars (git-ignored).
