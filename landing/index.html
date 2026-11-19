@@ -234,8 +234,8 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
   <div>
     <p class="ayah" lang="ar">«وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ»</p>
     <p class="ayah-ref" lang="ar">المطففين 26</p>
-    <h1><span data-l="ar">طبقة تحفيز لتطبيقات القرآن، يتنافس فيها المرء مع نفسه</span><span data-l="en">A motivation layer for Quran apps, where each learner competes only with themselves</span></h1>
-    <p class="lede"><span data-l="ar">نقاط على الوفاء بالورد الذي يختاره المتعلّم، ومداومة رحيمة لا تنكسر بيوم فائت، وأوسمة لا تُسحب، وبشارات من أحاديث مخرّجة تظهر في وقتها.</span><span data-l="en">Points for keeping the wird each learner chooses, a merciful streak that a missed day does not break, medals that are never taken back, and authenticated hadith that appear at the right moment.</span></p>
+    <h1><span data-l="ar">طبقة تحفيز لتطبيقات القرآن، يتنافس فيها المرء مع نفسه</span><span data-l="en">A motivation layer for Quran apps, where each reader competes only with themselves</span></h1>
+    <p class="lede"><span data-l="ar">نقاط على الوفاء بالورد الذي يختاره القارئ، ومداومة رحيمة لا تنكسر بيوم فائت، وأوسمة لا تُسحب، وبشارات من أحاديث مخرّجة تظهر في وقتها.</span><span data-l="en">Points for keeping the wird each reader chooses, a merciful streak that a missed day does not break, medals that are never taken back, and authenticated hadith that appear at the right moment.</span></p>
     <p class="lede-note"><span data-l="ar">واجهة مستضافة (API) في فترة تجريبية مع أول التطبيقات، وسيُفتح مصدر الحزمة بعدها. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">A hosted API, in beta with our first apps; the package goes open source after the beta. No leaderboard, and no number is ever attached to reward.</span></p>
     <div class="cta">
       <a class="btn btn-solid" href="#integrate"><span data-l="ar">ابدأ التضمين</span><span data-l="en">Start integrating</span></a>
@@ -273,7 +273,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
       <button type="button" data-act="next" class="next"><span data-l="ar">اليوم التالي</span><span data-l="en">Next day</span></button>
     </div>
     <div class="log-head">
-      <h3><span data-l="ar">ما يراه المتعلّم</span><span data-l="en">What the learner sees</span></h3>
+      <h3><span data-l="ar">ما يراه القارئ</span><span data-l="en">What the reader sees</span></h3>
       <button class="reset" type="button" id="resetBtn"><span data-l="ar">ابدأ من جديد</span><span data-l="en">Start over</span></button>
     </div>
     <ol class="log" id="log" aria-live="polite"></ol>
@@ -289,11 +289,11 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
     <dl class="ledger">
       <div>
         <dt><span data-l="ar">محرّك يعمل داخل تطبيقك</span><span data-l="en">An engine inside your app</span></dt>
-        <dd><span data-l="ar">حزمة <code>@tajweedoo/mutanafisoon</code> بلا اعتمادات تشغيل. ترسل لها أحداثًا مثل «قرأ 2:1-20» فتعيد لك ما يُعرض للمتعلّم: نقاط، ووفاء بالورد، واستدراك، وأوسمة، وبشارات. البيانات تبقى عندك.</span><span data-l="en">The <code>@tajweedoo/mutanafisoon</code> package has no runtime dependencies. Send it events such as “read 2:1-20” and it returns what to show the learner: points, wird kept, make-ups, medals and bisharat. Data stays with you.</span></dd>
+        <dd><span data-l="ar">حزمة <code>@tajweedoo/mutanafisoon</code> بلا اعتمادات تشغيل. ترسل لها أحداثًا مثل «قرأ 2:1-20» فتعيد لك ما يُعرض للمستخدم: نقاط، ووفاء بالورد، واستدراك، وأوسمة، وبشارات. البيانات تبقى عندك.</span><span data-l="en">The <code>@tajweedoo/mutanafisoon</code> package has no runtime dependencies. Send it events such as “read 2:1-20” and it returns what to show the user: points, wird kept, make-ups, medals and bisharat. Data stays with you.</span></dd>
       </div>
       <div>
         <dt><span data-l="ar">واجهة مستضافة</span><span data-l="en">A hosted API</span></dt>
-        <dd><span data-l="ar">إن كان تطبيقك على أكثر من جهاز، أرسل الأحداث من خادمك إلى الواجهة بمفتاح خاص، واقرأ التقدّم من أي مكان. تحفظ مراجع الآيات فقط، ولا تستقبل نص القرآن أبدًا.</span><span data-l="en">If your learners use several devices, send events from your server with a private key and read progress anywhere. It stores ayah references only, never Quran text.</span></dd>
+        <dd><span data-l="ar">إن كان تطبيقك على أكثر من جهاز، أرسل الأحداث من خادمك إلى الواجهة بمفتاح خاص، واقرأ التقدّم من أي مكان. تحفظ مراجع الآيات فقط، ولا تستقبل نص القرآن أبدًا.</span><span data-l="en">If your app runs on several devices, send events from your server with a private key and read progress anywhere. It stores ayah references only, never Quran text.</span></dd>
       </div>
       <div>
         <dt><span data-l="ar">بطاقة جاهزة</span><span data-l="en">A ready-made card</span></dt>
@@ -318,7 +318,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
         <h3><span data-l="ar">لا</span><span data-l="en">No</span></h3>
         <ul>
           <li><span data-l="ar"><b>لا رقم يُنسب إلى الأجر.</b> أي عنوان أو وسام فيه «حسنات» أو «أجر» أو «ثواب» يُرفض.</span><span data-l="en"><b>No number attached to reward.</b> Any label or medal mentioning hasanat, ajr or thawab is rejected.</span></li>
-          <li><span data-l="ar"><b>لا لوحة صدارة</b> ولا مقارنة بين المتعلّمين، لا في الحزمة ولا في الواجهة.</span><span data-l="en"><b>No leaderboard</b> and no comparison between learners, in the package or the API.</span></li>
+          <li><span data-l="ar"><b>لا لوحة صدارة</b> ولا مقارنة بين المستخدمين، لا في الحزمة ولا في الواجهة.</span><span data-l="en"><b>No leaderboard</b> and no comparison between users, in the package or the API.</span></li>
           <li><span data-l="ar"><b>لا خصم نقاط</b> ولا سحب أوسمة ولا رسائل تخويف.</span><span data-l="en"><b>No deductions</b>, no medals taken away, no fear messages.</span></li>
           <li><span data-l="ar"><b>لا صناديق عشوائية</b> ولا مكافآت متغيرة ولا مراهنة.</span><span data-l="en"><b>No loot boxes</b>, variable rewards or wagers.</span></li>
         </ul>
@@ -326,10 +326,10 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
       <div class="yes">
         <h3><span data-l="ar">نعم</span><span data-l="en">Yes</span></h3>
         <ul>
-          <li><span data-l="ar"><b>النقاط على الوفاء</b> بالورد الذي يحدده المتعلّم لنفسه، لا على الكمية.</span><span data-l="en"><b>Points for keeping</b> the wird the learner sets for themselves, not for volume.</span></li>
+          <li><span data-l="ar"><b>النقاط على الوفاء</b> بالورد الذي يحدده القارئ لنفسه، لا على الكمية.</span><span data-l="en"><b>Points for keeping</b> the wird the reader sets for themselves, not for volume.</span></li>
           <li><span data-l="ar"><b>رحمة في المداومة:</b> لا تنكسر إلا بعد فجوة أطول من يومين على الأقل، ويمكن استدراك ما فات.</span><span data-l="en"><b>Merciful constancy:</b> a run survives gaps of at least two days, and missed days can be made up.</span></li>
           <li><span data-l="ar"><b>ترحيب بعد الغياب</b>، لا عتاب.</span><span data-l="en"><b>A welcome after absence</b>, never a reproach.</span></li>
-          <li><span data-l="ar"><b>خصوصية:</b> معرّفات مستعارة فقط، ومراجع الآيات دون نصها، وحق المحو. ووضعا قبل النوم والقيام يفعّلهما المتعلّم بنفسه.</span><span data-l="en"><b>Privacy:</b> pseudonymous ids only, ayah references without text, and the right to erasure. Bedtime and qiyam modes are opt-in by the learner.</span></li>
+          <li><span data-l="ar"><b>خصوصية:</b> معرّفات مستعارة فقط، ومراجع الآيات دون نصها، وحق المحو. ووضعا قبل النوم والقيام يفعّلهما القارئ بنفسه.</span><span data-l="en"><b>Privacy:</b> pseudonymous ids only, ayah references without text, and the right to erasure. Bedtime and qiyam modes are opt-in by the reader.</span></li>
         </ul>
       </div>
     </div>
@@ -351,7 +351,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="intTitle"><span data-l="ar">التضمين</span><span data-l="en">Integration</span></h2>
-      <p><span data-l="ar">ثلاث خطوات، ثم تعرض للمتعلّم ما يعيده المحرّك.</span><span data-l="en">Three steps, then show the learner whatever the engine returns.</span></p>
+      <p><span data-l="ar">ثلاث خطوات، ثم تعرض للمستخدم ما يعيده المحرّك.</span><span data-l="en">Three steps, then show the user whatever the engine returns.</span></p>
     </div>
     <ol class="steps">
       <li><b><span data-l="ar">اطلب مفتاحًا</span><span data-l="en">Request a key</span></b><span data-l="ar">في الفترة التجريبية يكون الاستعمال عبر الواجهة المستضافة بمفتاح نراجعه يدويًا.</span><span data-l="en">During the beta, everything goes through the hosted API with a hand-reviewed key.</span></li>
@@ -423,7 +423,7 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
         <tbody>
           <tr><td><code>mushaf.opened</code></td><td>—</td><td><span data-l="ar">+1 مرة يوميًا</span><span data-l="en">+1 once a day</span></td></tr>
           <tr><td><code>reading.completed</code></td><td><code>ref?</code> <code>pages?</code> <code>minutes?</code> <code>mode?</code></td><td><span data-l="ar">يحتسب الورد والختمة وإتمام السور، ويطلق بشارات الأوقات</span><span data-l="en">Counts toward the wird, the khatma and surah completion; triggers time-based bisharat</span></td></tr>
-          <tr><td><code>wird.set</code></td><td><code>wird: {amount, unit}</code></td><td><span data-l="ar">يحفظ ورد المتعلّم (آيات أو صفحات أو دقائق)</span><span data-l="en">Saves the learner's wird (ayat, pages or minutes)</span></td></tr>
+          <tr><td><code>wird.set</code></td><td><code>wird: {amount, unit}</code></td><td><span data-l="ar">يحفظ ورد القارئ (آيات أو صفحات أو دقائق)</span><span data-l="en">Saves the reader's wird (ayat, pages or minutes)</span></td></tr>
           <tr><td><code>review.completed</code></td><td><code>ref?</code></td><td><span data-l="ar">مثل القراءة، و+2 مرة يوميًا، وبشارة التعاهد</span><span data-l="en">Like reading, plus +2 once a day and its bishara</span></td></tr>
           <tr><td><code>lesson.completed</code></td><td>—</td><td><span data-l="ar">+2 مرة يوميًا، وبشارة التعلّم</span><span data-l="en">+2 once a day and its bishara</span></td></tr>
           <tr><td><code>practice.completed</code></td><td><code>struggled?</code> <code>corrections?</code></td><td><span data-l="ar">بشارة المشقة عند التعثّر أو 3 تصحيحات فأكثر</span><span data-l="en">The struggle bishara when struggling or with 3+ corrections</span></td></tr>
