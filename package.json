@@ -68,9 +68,9 @@
   "homepage": "https://mutanafisoon.tajweedoo.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmad141922/mutanafisoon.git"
+    "url": "git+https://github.com/tajweedoo/mutanafisoon.git"
   },
   "bugs": {
-    "url": "https://github.com/ahmad141922/mutanafisoon/issues"
+    "url": "https://github.com/tajweedoo/mutanafisoon/issues"
   }
 }

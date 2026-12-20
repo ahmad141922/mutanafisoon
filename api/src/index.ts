@@ -58,7 +58,7 @@ interface App {
   request_id: string | null;
 }
 
-const REPO_URL = 'https://github.com/ahmad141922/mutanafisoon';
+const REPO_URL = 'https://github.com/tajweedoo/mutanafisoon';
 const MAX_EVENTS_PER_REQUEST = 50;
 const MAX_BODY = 64 * 1024;
 const KEY_REQUESTS_PER_HOUR = 5;

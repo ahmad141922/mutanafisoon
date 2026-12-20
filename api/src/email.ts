@@ -202,7 +202,7 @@ export async function sendKeyApproved(
 }
 
 /** Let the developer know their request was not accepted. */
-const REPO_URL = 'https://github.com/ahmad141922/mutanafisoon';
+const REPO_URL = 'https://github.com/tajweedoo/mutanafisoon';
 
 export async function sendRequestRejected(
   env: EmailEnv,

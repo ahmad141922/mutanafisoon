@@ -30,7 +30,7 @@ const recognitions = await engine.track({ learnerId: 'u_7f3a', type: 'reading.co
 const progress = await engine.getProgress('u_7f3a');
 ```
 
-**2) سكربت مباشر** — نزّل [mutanafisoon.global.js](https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js) وضعه على موقعك. يعرّف `window.Mutanafisoon` والبطاقة `<mutanafisoon-card>`:
+**2) سكربت مباشر** — نزّل [mutanafisoon.global.js](https://github.com/tajweedoo/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js) وضعه على موقعك. يعرّف `window.Mutanafisoon` والبطاقة `<mutanafisoon-card>`:
 
 ```html
 <script src="/mutanafisoon.global.js"></script>
@@ -102,7 +102,7 @@ Mutanafisoon is a motivation layer for Quran apps: points for **keeping the wird
 ### Three ways to integrate
 
 1. **Package** (browser, Node) — state lives on the reader's device. `npm i @tajweedoo/mutanafisoon`, then `createMutanafisoon({ storage, timeZone, locale })`, `track(event)`, `getProgress(id)`, `erase(id)`.
-2. **Script tag** — download [mutanafisoon.global.js](https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js) and host it yourself; it exposes `window.Mutanafisoon` and registers `<mutanafisoon-card>` (Shadow DOM, RTL by default, `lang="en"` for LTR; theme with `--mtn-bg`, `--mtn-ink`, `--mtn-muted`, `--mtn-accent`, `--mtn-gold`, `--mtn-track`, `--mtn-radius`, `--mtn-font`).
+2. **Script tag** — download [mutanafisoon.global.js](https://github.com/tajweedoo/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js) and host it yourself; it exposes `window.Mutanafisoon` and registers `<mutanafisoon-card>` (Shadow DOM, RTL by default, `lang="en"` for LTR; theme with `--mtn-bg`, `--mtn-ink`, `--mtn-muted`, `--mtn-accent`, `--mtn-gold`, `--mtn-track`, `--mtn-radius`, `--mtn-font`).
 3. **REST API you run yourself** — when progress should follow the reader across devices. Deploy `api/` to your Cloudflare account ([how](API.md#run-it-yourself)) and keep the key on your server. See `examples/node/server.ts`.
 
 The events table, options and privacy rules are the same as in the Arabic section above. Always send an event `id` (de-duplicated across the 7-day late window). Wird amounts are whole numbers ≥ 1. Each learner's time zone is pinned on first use and can change at most once per 24 h. Learner ids must be pseudonymous; ids containing a phone-like digit segment are rejected — use a salted hash. `locale: 'en'` switches points, medals, istidrak, surah and welcome texts to English; **bisharat always stay in Arabic** with their hadith, takhrij and source link.
