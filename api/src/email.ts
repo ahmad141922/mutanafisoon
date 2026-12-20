@@ -204,6 +204,8 @@ export async function sendKeyApproved(
 }
 
 /** Let the developer know their request was not accepted. */
+const REPO_URL = 'https://github.com/ahmad141922/mutanafisoon';
+
 export async function sendRequestRejected(
   env: EmailEnv,
   r: { id: string; name: string; email: string; appName: string; locale: string },
@@ -211,8 +213,8 @@ export async function sendRequestRejected(
   const en = r.locale === 'en';
   const subject = en ? `About your Mutanafisoon request for ${r.appName}` : `بخصوص طلبك لتطبيق ${r.appName}`;
   const text = en
-    ? `Hello ${r.name},\n\nThank you for your interest in Mutanafisoon. We are in a small beta and could not include "${r.appName}" at this stage. You are welcome to reply to this email to tell us more about your app.`
-    : `السلام عليكم ${r.name}،\n\nشكرًا لاهتمامك بمتنافسون. نحن في فترة تجريبية محدودة، ولم نتمكن من ضمّ «${r.appName}» في هذه المرحلة. يسعدنا أن تردّ على هذه الرسالة وتخبرنا أكثر عن تطبيقك.`;
-  const html = layout(en ? 'ltr' : 'rtl', text.split('\n\n').map((p) => `<p>${esc(p)}</p>`).join(''));
+    ? `Hello ${r.name},\n\nThank you for your interest in Mutanafisoon. We could not issue a hosted API key for "${r.appName}" at this stage.\n\nYou can still use Mutanafisoon: the package is open source, runs inside your app and needs no key:\n${REPO_URL}\n\nYou are welcome to reply to this email to tell us more about your app.`
+    : `السلام عليكم ${r.name}،\n\nشكرًا لاهتمامك بمتنافسون. لم نتمكن من إصدار مفتاح للواجهة المستضافة لتطبيق «${r.appName}» في هذه المرحلة.\n\nويمكنك مع ذلك أن تستعمل «متنافسون»؛ فالحزمة مفتوحة المصدر، وتعمل داخل تطبيقك بلا مفتاح:\n${REPO_URL}\n\nويسعدنا أن تردّ على هذه الرسالة وتخبرنا أكثر عن تطبيقك.`;
+  const html = layout(en ? 'ltr' : 'rtl', text.split('\n\n').map((p) => `<p>${esc(p).replace(REPO_URL, `<br><a href="${REPO_URL}" dir="ltr">${REPO_URL}</a>`)}</p>`).join(''));
   return deliver(env, { kind: 'request_rejected', requestId: r.id, to: r.email, logRecipient: r.email, subject, text, html });
 }
