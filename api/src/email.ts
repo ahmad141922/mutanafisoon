@@ -132,7 +132,6 @@ export interface RequestInfo {
   usersEstimate?: string | null;
   useCase: string;
   locale: 'ar' | 'en';
-  showcase?: boolean;
 }
 
 /** Tell the admin a new key request arrived. */
@@ -147,7 +146,6 @@ export async function notifyAdminNewRequest(env: EmailEnv, r: RequestInfo): Prom
     ['الرابط', r.appUrl || '—'],
     ['المنصة', r.platform],
     ['المستخدمون', r.usersEstimate || '—'],
-    ['يظهر في القسم', r.showcase ? 'نعم' : 'لا'],
   ];
   const text =
     `طلب مفتاح جديد لـ«${r.appName}»\n\n` +

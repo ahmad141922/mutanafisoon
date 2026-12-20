@@ -31,7 +31,7 @@
 - الصفحة: https://mutanafisoon.tajweedoo.com (Worker أصول ثابتة من `landing/`، الإعداد `wrangler.jsonc` في الجذر)
 - لوحة الإدارة: https://mutanafisoon.tajweedoo.com/admin
 - عناوين `*.amsf321.workers.dev` ما زالت تعمل احتياطًا.
-- ترحيلات D1 في `api/migrations/` (طُبّق `0002_showcase.sql` على الإنتاج 2026-11-18). `schema.sql` = الشكل الكامل لقاعدة جديدة.
+- ترحيلات D1 في `api/migrations/` . `schema.sql` = الشكل الكامل لقاعدة جديدة. قسم «تطبيقات تستخدم متنافسون» أزيل كله بطلب أحمد (2026-12-20)، وبقيت أعمدته (`showcase_*`, `logo_url`, `public_url`) في قاعدة الإنتاج بلا استعمال.
 - النشر: `cd api && npm run deploy` للـ API، و`npm run deploy:landing` من الجذر للصفحة. **مرّر `--config` دائمًا**: wrangler من داخل `api/` التقط ملف الجذر مرة ونشر الصفحة بدل الـ API.
 - `ADMIN_TOKEN` سرّ في Cloudflare فقط (ليس في المستودع).
 
@@ -47,12 +47,6 @@ npm i && npm test && npm run typecheck && npm run build
 cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars.example)
 ```
 على ويندوز بمسار طويل: أضف `--persist-to <مسار قصير>` لأوامر wrangler المحلية.
-
-## قسم «تطبيقات تستخدم متنافسون»
-- **أزيل من الصفحة ونموذج الطلب بطلب أحمد (2026-12-20).** مسارات الـ API وزر لوحة الإدارة باقية، وقواعدها:
-- يظهر التطبيق فقط إذا: المفتاح فعّال + صاحبه وافق (`showcase_opt_in`) + وافق أحمد (`showcase_approved`) + عليه أحداث في آخر 30 يومًا.
-- يُعرض الاسم والشعار والرابط فقط، أبجديًا، بلا أرقام ولا ترتيب (روح الميثاق: لا مقارنة).
-- صاحب التطبيق يسحب موافقته بـ `POST /v1/me/showcase {optIn:false}` فيختفي فورًا؛ وإعادة الموافقة تحتاج موافقة الإدارة من جديد.
 
 ## ملاحظات تقنية
 - الإيميل عبر Amazon SES (`api/src/ses.ts`، المنطقة في `wrangler.toml`)، وكل محاولة في `email_log`.

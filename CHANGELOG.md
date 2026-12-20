@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (hosted API and site only)
+
+- Removed the "Apps using Mutanafisoon" showcase: the page section, the form fields, the admin toggle, and the routes `GET /v1/showcase`, `POST /v1/me/showcase` and `POST /v1/admin/apps/:id/showcase`.
+- The landing page shows the npm package first.
+- The npm package is unchanged.
+
 ## 0.2.1
 
 - Published on npm: `npm i @tajweedoo/mutanafisoon`. Install docs updated. No change to engine behaviour or stored state.

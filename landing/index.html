@@ -160,7 +160,7 @@ html[dir=ltr] .bis .body{padding:0 4px 20px calc(2.4em + 18px)}
 .steps li::before{content:counter(s);font:600 15px var(--body);color:var(--lapis);display:block;margin-bottom:4px}
 .steps b{display:block;font-family:var(--head);font-size:19px;font-weight:600;margin-bottom:4px}
 .tabs{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-[role=tablist]{display:flex;border-bottom:1px solid var(--line);background:var(--paper);overflow-x:auto}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line);background:var(--paper);overflow-x:auto;overflow-y:hidden}
 [role=tab]{font:500 15px var(--body);padding:12px 20px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 [role=tab][aria-selected=true]{color:var(--lapis);border-bottom-color:var(--lapis);background:var(--surface)}
 [role=tabpanel]{padding:18px 20px}
@@ -192,8 +192,6 @@ input[type=email],input[type=url]{direction:ltr;text-align:start}
 .status.ok{background:rgba(63,211,168,.12);color:#9BF0D6}
 .status.err{background:rgba(230,110,56,.14);color:#FFB89A}
 .status.off{background:var(--wash);color:var(--ink)}
-
-.tag{font-size:11px;font-weight:600;color:var(--on-gold);background:var(--gold);border-radius:999px;padding:0 7px;margin-inline-start:4px;vertical-align:1px}
 .panel-note.soon{margin:0 0 12px;color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -350,26 +348,11 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
 
     <div class="tabs">
       <div role="tablist" aria-label="Integration options" id="tablist">
-        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="true" tabindex="0">REST</button>
-        <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="false" tabindex="-1">npm</button>
+        <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="true" tabindex="0">npm</button>
         <button role="tab" id="t-script" aria-controls="p-script" aria-selected="false" tabindex="-1">&lt;script&gt;</button>
+        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">REST</button>
       </div>
-      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0">
-<pre><code>MTN_API=https://mutanafisoon-api.tajweedoo.com
-
-curl -X POST "$MTN_API/v1/events" \
-  -H "Authorization: Bearer $MTN_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"timeZone":"Africa/Cairo","events":[
-        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
-      ]}'
-
-curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
-  -H "Authorization: Bearer $MTN_KEY"</code></pre>
-        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
-      </div>
-      <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0" hidden>
-
+      <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0">
 <pre><code>npm i @tajweedoo/mutanafisoon
 
 import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
@@ -398,6 +381,20 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
     .then(() =&gt; engine.getProgress('u_7f3a'))
     .then((p) =&gt; { document.getElementById('card').progress = p; });
 &lt;/script&gt;</code></pre>
+      </div>
+      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0" hidden>
+<pre><code>MTN_API=https://mutanafisoon-api.tajweedoo.com
+
+curl -X POST "$MTN_API/v1/events" \
+  -H "Authorization: Bearer $MTN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"timeZone":"Africa/Cairo","events":[
+        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
+      ]}'
+
+curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
+  -H "Authorization: Bearer $MTN_KEY"</code></pre>
+        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
       </div>
     </div>
     <div class="table-wrap">
