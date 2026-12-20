@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.0 — unreleased (hosted beta)
+## 0.2.0 — open source
+
+- License is now **Apache-2.0** (was MIT up to 0.1.0; copies taken under MIT keep that license). Added `NOTICE`, `CHARTER.md`, `CONTRIBUTING.md`, `SECURITY.md` and issue templates.
+- Transactional email from the API through Amazon SES (or the Cloudflare `send_email` binding), logged per request (`email_log`, migration `0003`).
+- Wording: "reader" for the wird and "user" for data, instead of "learner". The `learnerId` field and `/v1/learners` routes are unchanged.
+- No change to engine behaviour or stored state.
+
+## 0.1.0 — hosted beta (2026-11-18)
 
 - Beta: hosted API only at https://mutanafisoon-api.tajweedoo.com; package open-sourced after the beta.
 - Showcase "Apps using Mutanafisoon": owner opt-in, admin approval, active usage; name/logo/link only, no ranking. `GET /v1/showcase`, `POST /v1/me/showcase`, `POST /v1/admin/apps/:id/showcase`; D1 migration `0002_showcase.sql`.

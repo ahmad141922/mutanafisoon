@@ -48,6 +48,24 @@ describe('points', () => {
     expect(formatPointsAr(50)).toBe('50 نقطة');
   });
 
+  it('can be switched off entirely without changing anything else the reader sees', async () => {
+    const off = { opened: 0, wird: 0, istidrak: 0, review: 0, lesson: 0, khatma: 0 };
+    const shown = setup();
+    const hidden = setup({ points: off });
+    for (const ref of ['2:1-5', '67', '2:255']) {
+      const a = await shown.engine.track({ learnerId: L, type: 'reading.completed', ref });
+      const b = await hidden.engine.track({ learnerId: L, type: 'reading.completed', ref });
+      expect(types(b)).not.toContain('points');
+      expect(b).toEqual(a.filter((x) => x.type !== 'points'));
+      shown.nextDay();
+      hidden.nextDay();
+    }
+    const [p, q] = [await shown.engine.getProgress(L), await hidden.engine.getProgress(L)];
+    expect(q.points).toBe(0);
+    expect(q.mudawama).toEqual(p.mudawama);
+    expect(q.medals).toEqual(p.medals);
+  });
+
   it('points never decrease', async () => {
     const t = setup();
     let last = 0;

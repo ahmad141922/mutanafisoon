@@ -1,8 +1,8 @@
 {
   "name": "@tajweedoo/mutanafisoon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A light, open motivation layer for Quran apps: points for keeping the wird you set, mudawama, medals, and authenticated bisharat. No leaderboards.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -29,6 +29,8 @@
     "dist",
     "README.md",
     "LICENSE",
+    "NOTICE",
+    "CHARTER.md",
     "CHANGELOG.md"
   ],
   "sideEffects": [
@@ -61,5 +63,14 @@
     "typescript": "^5.6.0",
     "vitest": "^2.1.0",
     "wrangler": "^4.164.0"
+  },
+  "author": "Tajweedoo (https://mutanafisoon.tajweedoo.com)",
+  "homepage": "https://mutanafisoon.tajweedoo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmad141922/mutanafisoon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ahmad141922/mutanafisoon/issues"
   }
 }

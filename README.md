@@ -6,7 +6,7 @@
 
 A light, open motivation layer for Quran apps. The competition is with yourself: **no leaderboard**.
 
-- نقاط على **الوفاء بالورد الذي يحدده المتعلّم لنفسه**، لا على الكمية.
+- نقاط على **الوفاء بالورد الذي يحدده القارئ لنفسه**، لا على الكمية.
 - مداومة رحيمة: لا تنكسر إلا إن طال الغياب، واستدراك لما فات، وترحيب بعد العودة بلا لوم.
 - أوسمة لا تُسحب، وختمة تُتابَع بالمراجع فقط (لا يُرسل نص القرآن).
 - 17 بشارة من أحاديث مخرّجة، تظهر في وقتها (قبل النوم، الجمعة، الليل…)، بنصها وتخريجها ورابط مصدرها.
@@ -15,7 +15,7 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 
 | | |
 | --- | --- |
-| `src/` | حزمة TypeScript بلا اعتمادات تشغيل (`@tajweedoo/mutanafisoon`) — browser / Node / React Native |
+| `src/` | حزمة TypeScript بلا اعتمادات تشغيل (`@tajweedoo/mutanafisoon`) — المتصفح وNode. ومحوّل React Native في `examples/` مختبَر بمحاكٍ فقط، لا على جهاز |
 | `api/` | واجهة مستضافة على Cloudflare Workers + D1 بمفاتيح API |
 | `landing/` | صفحة الهبوط (عربي/إنجليزي) بعرض حي للمحرّك، و`admin.html` للموافقة على طلبات المفاتيح |
 | `examples/` | React hook، ومحوّل AsyncStorage لـ React Native، وخادم Node يستعمل `createClient` |
@@ -26,13 +26,15 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 - Landing: https://mutanafisoon.tajweedoo.com
 - API: https://mutanafisoon-api.tajweedoo.com/v1/health
 
-> **فترة تجريبية · Beta:** الاستعمال الآن عبر الـ API المستضاف فقط، وسيُفتح مصدر الحزمة بعد الفترة التجريبية.
+> **الحالة · Status:** مفتوح المصدر منذ 0.2.0 برخصة Apache-2.0. الإصدار ما زال 0.x، فقد تتغيّر الواجهة بين إصدار وآخر، ويُذكر ذلك في [CHANGELOG](CHANGELOG.md). · Open source since 0.2.0; still 0.x, so the API may change between minor versions.
 
 ## البدء السريع · Quick start
 
 ```bash
-npm i @tajweedoo/mutanafisoon
+npm i https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.0/tajweedoo-mutanafisoon-0.2.0.tgz
 ```
+
+الحزمة لم تُنشر على npm بعد، فثبّتها من ملف الإصدار. · Not on the npm registry yet; install the release file.
 
 ```ts
 import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
@@ -45,12 +47,14 @@ const recognitions = await engine.track({ learnerId: 'u_7f3a', type: 'reading.co
 
 ## الميثاق · Charter (enforced in code)
 
+التفصيل ومواضع الفرض في الكود: [CHARTER.md](CHARTER.md).
+
 1. لا رقم يُنسب إلى الأجر — أي label أو وسام فيه «حسنة/أجر/ثواب» أو hasanat/ajr/thawab يُرفض بـ `CharterError`.
 2. لا لوحة صدارة ولا مقارنة بين المستخدمين، لا في الحزمة ولا في الـ API.
 3. لا خصم نقاط، ولا سحب أوسمة، ولا رسائل تخويف.
 4. `maxGapDays ≥ 2`، وقيم النقاط ≥ 0.
 5. معرّفات مستعارة فقط، والمراجع لا النصوص، وحق المحو.
-6. وضعا «قبل النوم» و«القيام» باختيار المتعلّم.
+6. وضعا «قبل النوم» و«القيام» باختيار القارئ.
 7. لا صناديق عشوائية ولا مكافآت متغيرة.
 
 ## التطوير · Development
@@ -67,6 +71,10 @@ Local API: `cd api && npm i && cp .dev.vars.example .dev.vars`, then
 On Windows with a long project path, add `--persist-to <short path>` to both commands (workerd's SQLite fails on paths > 260 chars).
 End-to-end check: `node api/scripts/smoke.mjs http://127.0.0.1:8787 <ADMIN_TOKEN>`.
 
-## License
+## المساهمة · Contributing
 
-MIT — see [LICENSE](LICENSE).
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
+
+## الرخصة · License
+
+[Apache-2.0](LICENSE) © 2026 Tajweedoo — see [NOTICE](NOTICE). الميثاق ليس شرطًا في الرخصة، لكنه شرط للمساهمة هنا ولاستعمال الاسم. · The charter is not a license condition; it governs contributions here and use of the name.

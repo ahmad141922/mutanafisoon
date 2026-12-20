@@ -35,4 +35,4 @@ export type { ClientOptions, MutanafisoonClient, TrackResult } from './client.js
 export * from './types.js';
 
 /** «وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ» (المطففين 26) */
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
