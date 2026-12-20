@@ -70,7 +70,7 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 - [ ] تجربة إظهار النقاط وإخفائها داخل تطبيق واحد، والمقياس: نسبة من عاد إلى ورده بعد يوم فائت واستمر.
 - [ ] تصوّر للأطفال.
 - [ ] النشر التلقائي من GitHub (Workers Builds) — Root directory = `api` للـ API.
-- [ ] npm publish: غير منشورة بعد، والتثبيت من ملف إصدار GitHub. يحتاج `npm login` من أحمد ونطاق `@tajweedoo`.
+- [x] npm: `@tajweedoo/mutanafisoon` منشورة منذ 0.2.1 (2026-12-20). النشر: `npm publish --access public` بعد `npm run build`، وبموافقة أحمد على كل إصدار.
 - [ ] تجربة React Native على جهاز حقيقي.
 - [ ] Turnstile على نموذج طلب المفتاح (مقترح لمنع السبام؛ يحتاج حساب Cloudflare).
 - [ ] قرار: هل نُلزم `id` لأحداث القراءة في الـ API؟ (الآن اختياري ومُوصى به).

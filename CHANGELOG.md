@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Published on npm: `npm i @tajweedoo/mutanafisoon`. Install docs updated. No change to engine behaviour or stored state.
+
 ## 0.2.0 — open source
 
 - License is now **Apache-2.0** (was MIT up to 0.1.0; copies taken under MIT keep that license). Added `NOTICE`, `CHARTER.md`, `CONTRIBUTING.md`, `SECURITY.md` and issue templates.

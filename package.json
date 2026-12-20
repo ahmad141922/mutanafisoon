@@ -1,6 +1,6 @@
 {
   "name": "@tajweedoo/mutanafisoon",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A light, open motivation layer for Quran apps: points for keeping the wird you set, mudawama, medals, and authenticated bisharat. No leaderboards.",
   "license": "Apache-2.0",
   "type": "module",

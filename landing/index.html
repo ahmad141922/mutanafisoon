@@ -380,9 +380,8 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
         <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
       </div>
       <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0" hidden>
-        <p class="panel-note soon"><span data-l="ar">الحزمة لم تُنشر على npm بعد، فثبّتها من ملف الإصدار على GitHub.</span><span data-l="en">Not on the npm registry yet; install the release file from GitHub.</span></p>
 
-<pre><code>npm i https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.0/tajweedoo-mutanafisoon-0.2.0.tgz
+<pre><code>npm i @tajweedoo/mutanafisoon
 
 import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';
 
@@ -398,7 +397,7 @@ const shown = await engine.track({ learnerId: 'u_7f3a', type: 'reading.completed
 const progress = await engine.getProgress('u_7f3a');</code></pre>
       </div>
       <div role="tabpanel" id="p-script" aria-labelledby="t-script" tabindex="0" hidden>
-        <p class="panel-note soon"><span data-l="ar">نزّل <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.0/mutanafisoon.global.js">mutanafisoon.global.js</a> وضعه على موقعك.</span><span data-l="en">Download <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.0/mutanafisoon.global.js">mutanafisoon.global.js</a> and host it on your site.</span></p>
+        <p class="panel-note soon"><span data-l="ar">نزّل <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> وضعه على موقعك.</span><span data-l="en">Download <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> and host it on your site.</span></p>
 
 <pre><code>&lt;script src="/mutanafisoon.global.js"&gt;&lt;/script&gt;
 &lt;mutanafisoon-card id="card"&gt;&lt;/mutanafisoon-card&gt;

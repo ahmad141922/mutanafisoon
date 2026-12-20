@@ -31,10 +31,10 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 ## البدء السريع · Quick start
 
 ```bash
-npm i https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.0/tajweedoo-mutanafisoon-0.2.0.tgz
+npm i @tajweedoo/mutanafisoon
 ```
 
-الحزمة لم تُنشر على npm بعد، فثبّتها من ملف الإصدار. · Not on the npm registry yet; install the release file.
+متاحة على [npm](https://www.npmjs.com/package/@tajweedoo/mutanafisoon). · Available on npm.
 
 ```ts
 import { createMutanafisoon, LocalStorageAdapter } from '@tajweedoo/mutanafisoon';

@@ -36,7 +36,7 @@ There is **no** leaderboard, ranking or "list learners" endpoint, by design (cha
 curl https://API/v1/health
 ```
 ```json
-{ "ok": true, "version": "0.2.0", "time": "2026-11-18T12:00:00.000Z" }
+{ "ok": true, "version": "0.2.1", "time": "2026-11-18T12:00:00.000Z" }
 ```
 
 ### `GET /v1/bisharat`
