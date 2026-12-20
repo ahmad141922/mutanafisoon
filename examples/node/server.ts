@@ -1,5 +1,5 @@
 /**
- * Node server that keeps the API key secret and forwards learner events to the hosted API.
+ * Node server that keeps the API key secret and forwards learner events to your Mutanafisoon API (see docs/API.md).
  * Your mobile/web app talks to THIS server (with your own auth); never ship the mtn_live_ key.
  *
  *   MTN_API=https://<worker>.workers.dev MTN_KEY=mtn_live_… node --experimental-strip-types examples/node/server.ts

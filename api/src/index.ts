@@ -26,6 +26,8 @@ export interface Env {
   ADMIN_TOKEN?: string;
   /** Secret (optional): n8n / Slack-style webhook for new key requests. */
   NOTIFY_WEBHOOK_URL?: string;
+  /** "true" lets the public submit key requests. Default: closed, only the admin token can create one. */
+  KEY_REQUESTS_OPEN?: string;
   /** Comma-separated origins allowed to POST /v1/key-requests from a browser. */
   ALLOWED_ORIGINS?: string;
   /** Per-app event budget per minute (default 1200). */
@@ -56,6 +58,7 @@ interface App {
   request_id: string | null;
 }
 
+const REPO_URL = 'https://github.com/ahmad141922/mutanafisoon';
 const MAX_EVENTS_PER_REQUEST = 50;
 const MAX_BODY = 64 * 1024;
 const KEY_REQUESTS_PER_HOUR = 5;
@@ -340,6 +343,12 @@ async function postKeyRequest(req: Request, env: Env, ctx: ExecutionContextLike)
   const origin = req.headers.get('origin');
   if (origin && !allowedOrigins(env).some((o) => o === origin || o === '*')) {
     throw new HttpError(403, 'origin_not_allowed', 'This origin may not submit key requests');
+  }
+  if (env.KEY_REQUESTS_OPEN !== 'true') {
+    if (!req.headers.has('authorization')) {
+      throw new HttpError(403, 'key_requests_closed', `Key requests are closed. Use the npm package, or run this API yourself: ${REPO_URL}`);
+    }
+    await requireAdmin(req, env);
   }
   const body = (await readJson(req, 16 * 1024)) as Record<string, unknown>;
   if (!body || typeof body !== 'object') throw new HttpError(400, 'invalid_body', 'Expected an object');

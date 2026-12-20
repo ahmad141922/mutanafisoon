@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>متنافسون — Mutanafisoon</title>
 <meta name="description" content="طبقة تحفيز خفيفة ومفتوحة المصدر لتطبيقات القرآن: نقاط على الوفاء بالورد، ومداومة، وأوسمة، وبشارات مخرّجة. بلا لوحة صدارة.">
-<meta name="mtn-api" content="https://mutanafisoon-api.tajweedoo.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;500;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
@@ -166,7 +165,6 @@ html[dir=ltr] .bis .body{padding:0 4px 20px calc(2.4em + 18px)}
 [role=tabpanel]{padding:18px 20px}
 pre{margin:0;direction:ltr;text-align:left;overflow:auto;font:13.5px/1.65 var(--mono);background:var(--deep);color:#E8ECF6;padding:16px 18px;border-radius:10px;max-width:100%}
 pre .c{color:#7F8BA8}
-.panel-note{font-size:14.5px;color:var(--muted);margin:12px 0 0}
 .table-wrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
 th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -174,25 +172,7 @@ th{font-weight:600;background:var(--paper);font-size:14px}
 tr:last-child td{border-bottom:0}
 td code{font:13.5px var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 
-/* form */
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:820px}
-@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
-.field{display:grid;gap:5px;min-width:0}
-.field.full{grid-column:1/-1}
-label{font-size:14.5px;font-weight:500}
-label .opt{color:var(--muted);font-weight:400}
-input,select,textarea{font:16px var(--body);color:var(--ink);background:var(--deep);border:1px solid rgba(255,224,148,.22);border-radius:9px;padding:10px 12px;width:100%;min-width:0}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lapis);outline-offset:1px}
-textarea{min-height:120px;resize:vertical}
-input[type=email],input[type=url]{direction:ltr;text-align:start}
-.hint{font-size:13px;color:var(--muted)}
-.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.status{font-size:15px;margin:0;padding:12px 14px;border-radius:9px;grid-column:1/-1}
-.status:empty{display:none}
-.status.ok{background:rgba(63,211,168,.12);color:#9BF0D6}
-.status.err{background:rgba(230,110,56,.14);color:#FFB89A}
-.status.off{background:var(--wash);color:var(--ink)}
-.panel-note.soon{margin:0 0 12px;color:var(--gold)}
+.panel-note{font-size:14.5px;margin:0 0 12px;color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
@@ -211,7 +191,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
     <a href="#charter"><span data-l="ar">الميثاق</span><span data-l="en">Charter</span></a>
     <a href="#bisharat"><span data-l="ar">البشارات</span><span data-l="en">Bisharat</span></a>
     <a href="#integrate"><span data-l="ar">التضمين</span><span data-l="en">Integrate</span></a>
-    <a href="#key"><span data-l="ar">طلب مفتاح</span><span data-l="en">Request a key</span></a>
+    <a href="https://github.com/ahmad141922/mutanafisoon" rel="noopener">GitHub</a>
     <button class="lang" id="langBtn" type="button" lang="en">English</button>
   </nav>
 </header>
@@ -223,10 +203,10 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
     <p class="ayah-ref" lang="ar">المطففين 26</p>
     <h1><span data-l="ar">طبقة تحفيز لتطبيقات القرآن، يتنافس فيها المرء مع نفسه</span><span data-l="en">A motivation layer for Quran apps, where each reader competes only with themselves</span></h1>
     <p class="lede"><span data-l="ar">نقاط على الوفاء بالورد الذي يختاره القارئ، ومداومة رحيمة لا تنكسر بيوم فائت، وأوسمة لا تُسحب، وبشارات من أحاديث مخرّجة تظهر في وقتها.</span><span data-l="en">Points for keeping the wird each reader chooses, a merciful streak that a missed day does not break, medals that are never taken back, and authenticated hadith that appear at the right moment.</span></p>
-    <p class="lede-note"><span data-l="ar">مفتوح المصدر برخصة Apache-2.0: حزمة تعمل داخل تطبيقك بلا خادم، وواجهة مستضافة لمن يفضّلها. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">Open source under Apache-2.0: a package that runs inside your app with no server, plus a hosted API if you prefer one. No leaderboard, and no number is ever attached to reward.</span></p>
+    <p class="lede-note"><span data-l="ar">مفتوح المصدر برخصة Apache-2.0: حزمة تعمل داخل تطبيقك بلا خادم ولا مفتاح. لا لوحة صدارة، ولا رقم يُنسب إلى الأجر.</span><span data-l="en">Open source under Apache-2.0: a package that runs inside your app, with no server and no key. No leaderboard, and no number is ever attached to reward.</span></p>
     <div class="cta">
       <a class="btn btn-solid" href="#integrate"><span data-l="ar">ابدأ التضمين</span><span data-l="en">Start integrating</span></a>
-      <a class="btn btn-line" href="#key"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></a>
+      <a class="btn btn-line" href="https://github.com/ahmad141922/mutanafisoon" rel="noopener"><span data-l="ar">الكود على GitHub</span><span data-l="en">Code on GitHub</span></a>
     </div>
   </div>
 
@@ -279,8 +259,8 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
         <dd><span data-l="ar">حزمة <code>@tajweedoo/mutanafisoon</code> بلا اعتمادات تشغيل. ترسل لها أحداثًا مثل «قرأ 2:1-20» فتعيد لك ما يُعرض للمستخدم: نقاط، ووفاء بالورد، واستدراك، وأوسمة، وبشارات. البيانات تبقى عندك.</span><span data-l="en">The <code>@tajweedoo/mutanafisoon</code> package has no runtime dependencies. Send it events such as “read 2:1-20” and it returns what to show the user: points, wird kept, make-ups, medals and bisharat. Data stays with you.</span></dd>
       </div>
       <div>
-        <dt><span data-l="ar">واجهة مستضافة</span><span data-l="en">A hosted API</span></dt>
-        <dd><span data-l="ar">إن كان تطبيقك على أكثر من جهاز، أرسل الأحداث من خادمك إلى الواجهة بمفتاح خاص، واقرأ التقدّم من أي مكان. تحفظ مراجع الآيات فقط، ولا تستقبل نص القرآن أبدًا.</span><span data-l="en">If your app runs on several devices, send events from your server with a private key and read progress anywhere. It stores ayah references only, never Quran text.</span></dd>
+        <dt><span data-l="ar">واجهة تشغّلها على حسابك</span><span data-l="en">An API you run yourself</span></dt>
+        <dd><span data-l="ar">إن أردت أن يتبع التقدّمُ القارئَ على أكثر من جهاز، فشغّل كود الواجهة على حسابك في Cloudflare، وتبقى البيانات عندك. تحفظ مراجع الآيات فقط، ولا تستقبل نص القرآن أبدًا. <a href="https://github.com/ahmad141922/mutanafisoon/blob/main/docs/API.md#run-it-yourself" rel="noopener">طريقة التشغيل</a></span><span data-l="en">If progress should follow the reader across devices, run the API code on your own Cloudflare account and keep the data with you. It stores ayah references only, never Quran text. <a href="https://github.com/ahmad141922/mutanafisoon/blob/main/docs/API.md#run-it-yourself" rel="noopener">How to run it</a></span></dd>
       </div>
       <div>
         <dt><span data-l="ar">بطاقة جاهزة</span><span data-l="en">A ready-made card</span></dt>
@@ -341,7 +321,7 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
       <p><span data-l="ar">ثلاث خطوات، ثم تعرض للمستخدم ما يعيده المحرّك.</span><span data-l="en">Three steps, then show the user whatever the engine returns.</span></p>
     </div>
     <ol class="steps">
-      <li><b><span data-l="ar">ثبّت الحزمة أو اطلب مفتاحًا</span><span data-l="en">Install the package, or request a key</span></b><span data-l="ar">الحزمة تعمل داخل تطبيقك بلا مفتاح. والواجهة المستضافة تحتاج مفتاحًا نراجعه يدويًا.</span><span data-l="en">The package runs inside your app and needs no key. The hosted API needs a hand-reviewed key.</span></li>
+      <li><b><span data-l="ar">ثبّت الحزمة</span><span data-l="en">Install the package</span></b><span data-l="ar">من npm، أو ملف سكربت واحد. تعمل داخل تطبيقك، وتحفظ التقدّم على جهاز القارئ.</span><span data-l="en">From npm, or as a single script file. It runs inside your app and keeps progress on the reader's device.</span></li>
       <li><b><span data-l="ar">أرسل الأحداث</span><span data-l="en">Send events</span></b><span data-l="ar">عند فتح المصحف، وإتمام القراءة أو المراجعة أو الدرس، وتحديد الورد.</span><span data-l="en">When the mushaf opens, when reading, review or a lesson completes, and when the wird is set.</span></li>
       <li><b><span data-l="ar">اعرض الاعترافات</span><span data-l="en">Show recognitions</span></b><span data-l="ar">كل حدث يعيد قائمة رسائل جاهزة للعرض، ومعها التقدّم متى طلبته.</span><span data-l="en">Each event returns ready-to-show messages, and progress whenever you ask.</span></li>
     </ol>
@@ -350,7 +330,6 @@ footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
       <div role="tablist" aria-label="Integration options" id="tablist">
         <button role="tab" id="t-npm" aria-controls="p-npm" aria-selected="true" tabindex="0">npm</button>
         <button role="tab" id="t-script" aria-controls="p-script" aria-selected="false" tabindex="-1">&lt;script&gt;</button>
-        <button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">REST</button>
       </div>
       <div role="tabpanel" id="p-npm" aria-labelledby="t-npm" tabindex="0">
 <pre><code>npm i @tajweedoo/mutanafisoon
@@ -369,7 +348,7 @@ const shown = await engine.track({ learnerId: 'u_7f3a', type: 'reading.completed
 const progress = await engine.getProgress('u_7f3a');</code></pre>
       </div>
       <div role="tabpanel" id="p-script" aria-labelledby="t-script" tabindex="0" hidden>
-        <p class="panel-note soon"><span data-l="ar">نزّل <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> وضعه على موقعك.</span><span data-l="en">Download <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> and host it on your site.</span></p>
+        <p class="panel-note"><span data-l="ar">نزّل <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> وضعه على موقعك.</span><span data-l="en">Download <a href="https://github.com/ahmad141922/mutanafisoon/releases/download/v0.2.1/mutanafisoon.global.js">mutanafisoon.global.js</a> and host it on your site.</span></p>
 
 <pre><code>&lt;script src="/mutanafisoon.global.js"&gt;&lt;/script&gt;
 &lt;mutanafisoon-card id="card"&gt;&lt;/mutanafisoon-card&gt;
@@ -381,20 +360,6 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
     .then(() =&gt; engine.getProgress('u_7f3a'))
     .then((p) =&gt; { document.getElementById('card').progress = p; });
 &lt;/script&gt;</code></pre>
-      </div>
-      <div role="tabpanel" id="p-rest" aria-labelledby="t-rest" tabindex="0" hidden>
-<pre><code>MTN_API=https://mutanafisoon-api.tajweedoo.com
-
-curl -X POST "$MTN_API/v1/events" \
-  -H "Authorization: Bearer $MTN_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"timeZone":"Africa/Cairo","events":[
-        {"learnerId":"u_7f3a","type":"reading.completed","ref":"2:1-5","id":"evt-1"}
-      ]}'
-
-curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
-  -H "Authorization: Bearer $MTN_KEY"</code></pre>
-        <p class="panel-note"><span data-l="ar">أبقِ المفتاح في خادمك؛ لا تضعه في صفحة ويب عامة ولا في حزمة تطبيق الجوال.</span><span data-l="en">Keep the key on your server; never put it in a public web page or a mobile app bundle.</span></p>
       </div>
     </div>
     <div class="table-wrap">
@@ -420,69 +385,6 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
   </div>
 </section>
 
-<section class="band" id="key" aria-labelledby="keyTitle">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="keyTitle"><span data-l="ar">اطلب مفتاح API</span><span data-l="en">Request an API key</span></h2>
-      <p><span data-l="ar">المفتاح للواجهة المستضافة فقط، والحزمة لا تحتاجه. نراجع كل طلب يدويًا ونردّ على بريدك.</span><span data-l="en">Keys are for the hosted API only; the package needs none. We review each request by hand and reply by email.</span></p>
-    </div>
-    <form class="form" id="keyForm" novalidate>
-      <div class="field">
-        <label for="f-name"><span data-l="ar">الاسم</span><span data-l="en">Name</span></label>
-        <input id="f-name" name="name" required maxlength="120" autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="f-email"><span data-l="ar">البريد الإلكتروني</span><span data-l="en">Email</span></label>
-        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="f-org"><span data-l="ar">الجهة</span><span data-l="en">Organization</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
-        <input id="f-org" name="organization" maxlength="160" autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="f-app"><span data-l="ar">اسم التطبيق</span><span data-l="en">App name</span></label>
-        <input id="f-app" name="appName" required maxlength="120">
-      </div>
-      <div class="field">
-        <label for="f-url"><span data-l="ar">رابط التطبيق</span><span data-l="en">App URL</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
-        <input id="f-url" name="appUrl" type="url" maxlength="300" placeholder="https://">
-      </div>
-      <div class="field">
-        <label for="f-platform"><span data-l="ar">المنصة</span><span data-l="en">Platform</span></label>
-        <select id="f-platform" name="platform" required>
-          <option value="web" data-ar="ويب" data-en="Web">ويب</option>
-          <option value="ios" data-ar="iOS" data-en="iOS">iOS</option>
-          <option value="android" data-ar="أندرويد" data-en="Android">أندرويد</option>
-          <option value="multi" data-ar="أكثر من منصة" data-en="Several platforms">أكثر من منصة</option>
-          <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-users"><span data-l="ar">عدد المستخدمين التقريبي</span><span data-l="en">Approximate users</span> <span class="opt"><span data-l="ar">(اختياري)</span><span data-l="en">(optional)</span></span></label>
-        <select id="f-users" name="usersEstimate">
-          <option value="" data-ar="—" data-en="—">—</option>
-          <option value="<1k" data-ar="أقل من ألف" data-en="Under 1,000">أقل من ألف</option>
-          <option value="1k-10k" data-ar="من ألف إلى 10 آلاف" data-en="1,000–10,000">من ألف إلى 10 آلاف</option>
-          <option value="10k-100k" data-ar="من 10 آلاف إلى 100 ألف" data-en="10,000–100,000">من 10 آلاف إلى 100 ألف</option>
-          <option value=">100k" data-ar="أكثر من 100 ألف" data-en="Over 100,000">أكثر من 100 ألف</option>
-        </select>
-      </div>
-      <div class="field full">
-        <label for="f-use"><span data-l="ar">كيف ستستعمله؟</span><span data-l="en">How will you use it?</span></label>
-        <textarea id="f-use" name="useCase" required minlength="20" maxlength="2000" aria-describedby="f-use-hint"></textarea>
-        <span class="hint" id="f-use-hint"><span data-l="ar">من 20 إلى 2000 حرف. صف تطبيقك والأحداث التي سترسلها.</span><span data-l="en">20 to 2000 characters. Describe your app and the events you will send.</span></span>
-      </div>
-      <div class="vh" aria-hidden="true">
-        <label for="f-website">Website</label>
-        <input id="f-website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-      <div class="form-foot">
-        <button class="btn btn-solid" type="submit" id="submitBtn"><span data-l="ar">أرسل الطلب</span><span data-l="en">Send request</span></button>
-      </div>
-    </form>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -505,10 +407,6 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
       days: function (n) { return String(n); }, noMedals: 'لا أوسمة بعد', empty: 'اضغط زرًّا لترى ما يعيده المحرّك.',
       day: 'اليوم', kinds: { points: 'نقاط', 'wird-kept': 'ورد', istidrak: 'استدراك', medal: 'وسام', 'welcome-back': 'عودة', 'surah-complete': 'سورة', khatma: 'ختمة', bishara: 'بشارة' },
       nothing: 'لا جديد. النقاط لكل سبب مرة في اليوم.', source: 'المصدر', takhrij: 'التخريج:',
-      off: 'استقبال الطلبات غير مفعّل بعد. عد قريبًا أو تواصل مع تجويدوو.',
-      sending: 'جارٍ الإرسال…', ok: 'وصل طلبك. سنراجعه ونرد على بريدك.',
-      invalid: 'راجع الحقول المطلوبة: الاسم، والبريد، واسم التطبيق، ووصف الاستعمال (20 حرفًا على الأقل).',
-      rate: 'أرسلت طلبات كثيرة من هذا الجهاز. حاول بعد ساعة.', net: 'تعذّر الوصول إلى الخادم. تحقق من اتصالك وأعد المحاولة.',
       when: { 'daily-reading': 'أول قراءة في اليوم', 'wird-kept-week': 'كل سبعة أيام محفوظة', review: 'بعد مراجعة', struggle: 'عند المشقة في القراءة', lesson: 'بعد درس', 'surah-complete': 'عند إتمام سورة', zahrawain: 'إتمام البقرة أو آل عمران', 'baqarah-house': 'إتمام البقرة (بالتناوب)', 'khawatim-night': 'خواتيم البقرة ليلًا', 'kursi-bedtime': 'آية الكرسي قبل النوم', 'sajda-mulk-bedtime': 'السجدة والملك قبل النوم', mulk: 'إتمام سورة الملك', 'kahf-friday': 'الكهف يوم الجمعة', 'kahf-memorized': 'حفظ عشر من الكهف', ikhlas: 'سورة الإخلاص', qiyam: 'عشر آيات في القيام', halaqa: 'حضور حلقة' }
     },
     en: {
@@ -517,10 +415,6 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
       days: function (n) { return String(n); }, noMedals: 'No medals yet', empty: 'Press a button to see what the engine returns.',
       day: 'Day', kinds: { points: 'points', 'wird-kept': 'wird', istidrak: 'make-up', medal: 'medal', 'welcome-back': 'welcome', 'surah-complete': 'surah', khatma: 'khatma', bishara: 'bishara' },
       nothing: 'Nothing new. Each kind of point is given once a day.', source: 'Source', takhrij: 'Takhrij:',
-      off: 'Key requests are not open yet. Check back soon or contact Tajweedoo.',
-      sending: 'Sending…', ok: 'Request received. We will review it and reply by email.',
-      invalid: 'Check the required fields: name, email, app name, and how you will use it (at least 20 characters).',
-      rate: 'Too many requests from this device. Try again in an hour.', net: 'Could not reach the server. Check your connection and try again.',
       when: { 'daily-reading': 'First reading of the day', 'wird-kept-week': 'Every seven kept days', review: 'After a review', struggle: 'When reading is hard', lesson: 'After a lesson', 'surah-complete': 'On completing a surah', zahrawain: 'Completing al-Baqarah or Al Imran', 'baqarah-house': 'Completing al-Baqarah (alternating)', 'khawatim-night': 'Last ayat of al-Baqarah at night', 'kursi-bedtime': 'Ayat al-Kursi at bedtime', 'sajda-mulk-bedtime': 'As-Sajdah and al-Mulk at bedtime', mulk: 'Completing al-Mulk', 'kahf-friday': 'Al-Kahf on Friday', 'kahf-memorized': 'Memorising ten of al-Kahf', ikhlas: 'Surat al-Ikhlas', qiyam: 'Ten ayat in night prayer', halaqa: 'Attending a halaqa' }
     }
   };
@@ -542,11 +436,8 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
     root.dir = l === 'en' ? 'ltr' : 'rtl';
     langBtn.textContent = T[l].toggle;
     langBtn.lang = T[l].toggleLang;
-    document.querySelectorAll('option[data-ar]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
     renderBisharat();
     resetDemo();
-    if (!apiBase()) setStatus('off', T[l].off);
-    else if (statusEl.className.indexOf('off') === -1) setStatus('', '');
   }
   langBtn.addEventListener('click', function () {
     var next = lang === 'ar' ? 'en' : 'ar';
@@ -748,53 +639,6 @@ curl "$MTN_API/v1/learners/u_7f3a/progress?tz=Africa/Cairo" \
       e.preventDefault();
       selectTab(tabs[(idx + tabs.length) % tabs.length], true);
     });
-  });
-
-  /* ----------------------------------------------------------------- form */
-  var form = document.getElementById('keyForm');
-  var statusEl = document.getElementById('formStatus');
-  function apiBase() {
-    var m = document.querySelector('meta[name="mtn-api"]');
-    var v = m ? (m.getAttribute('content') || '').trim() : '';
-    return v.replace(/\/+$/, '');
-  }
-  function setStatus(kind, text) {
-    statusEl.className = 'status' + (kind ? ' ' + kind : '');
-    statusEl.textContent = text;
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var base = apiBase();
-    if (!base) { setStatus('off', T[lang].off); return; }
-    if (!form.checkValidity()) {
-      setStatus('err', T[lang].invalid);
-      var bad = form.querySelector(':invalid'); if (bad) bad.focus();
-      return;
-    }
-    var fd = new FormData(form);
-    var body = {
-      name: fd.get('name'), email: fd.get('email'), organization: fd.get('organization') || undefined,
-      appName: fd.get('appName'), appUrl: fd.get('appUrl') || undefined, platform: fd.get('platform'),
-      usersEstimate: fd.get('usersEstimate') || undefined, useCase: fd.get('useCase'),
-      locale: lang, website: fd.get('website') || ''
-    };
-    var btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    setStatus('', T[lang].sending);
-    fetch(base + '/v1/key-requests', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
-    }).then(function (res) {
-      return res.json().catch(function () { return null; }).then(function (data) {
-        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); return; }
-        if (res.status === 429) { setStatus('err', T[lang].rate); return; }
-        var msg = data && data.error && data.error.message;
-        var generic = lang === 'ar'
-          ? 'تعذّر قبول الطلب الآن (خطأ ' + res.status + '). حاول لاحقًا.'
-          : 'The server could not accept the request (error ' + res.status + '). Please try again later.';
-        setStatus('err', msg ? T[lang].invalid + ' (' + msg + ')' : generic);
-      });
-    }).catch(function () { setStatus('err', T[lang].net); })
-      .then(function () { btn.disabled = false; });
   });
 
   applyLang(lang);

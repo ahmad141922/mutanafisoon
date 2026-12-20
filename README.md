@@ -16,7 +16,7 @@ A light, open motivation layer for Quran apps. The competition is with yourself:
 | | |
 | --- | --- |
 | `src/` | حزمة TypeScript بلا اعتمادات تشغيل (`@tajweedoo/mutanafisoon`) — المتصفح وNode. ومحوّل React Native في `examples/` مختبَر بمحاكٍ فقط، لا على جهاز |
-| `api/` | واجهة مستضافة على Cloudflare Workers + D1 بمفاتيح API |
+| `api/` | واجهة REST اختيارية تشغّلها على حسابك في Cloudflare Workers + D1 ([الطريقة](docs/API.md#run-it-yourself)) |
 | `landing/` | صفحة الهبوط (عربي/إنجليزي) بعرض حي للمحرّك، و`admin.html` للموافقة على طلبات المفاتيح |
 | `examples/` | React hook، ومحوّل AsyncStorage لـ React Native، وخادم Node يستعمل `createClient` |
 | `docs/` | [INTEGRATION.md](docs/INTEGRATION.md) · [API.md](docs/API.md) |

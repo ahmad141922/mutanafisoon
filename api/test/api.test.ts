@@ -43,7 +43,7 @@ async function approvedKey(timeZone = 'Africa/Cairo') {
 }
 
 beforeEach(() => {
-  env = { DB: createD1(), ADMIN_TOKEN: ADMIN, ALLOWED_ORIGINS: 'https://mutanafisoon.pages.dev' };
+  env = { DB: createD1(), ADMIN_TOKEN: ADMIN, KEY_REQUESTS_OPEN: 'true', ALLOWED_ORIGINS: 'https://mutanafisoon.pages.dev' };
   waits = [];
 });
 afterEach(() => {
@@ -90,6 +90,27 @@ describe('key requests', () => {
     const { requests } = (await list.json()) as { requests: { appName: string }[] };
     expect(requests).toHaveLength(1);
     expect(requests[0].appName).toBe('Quran Reader');
+  });
+
+  it('is closed to the public by default; the admin token still works', async () => {
+    for (const value of [undefined, 'false', '1']) {
+      env.KEY_REQUESTS_OPEN = value;
+      const r = await call('POST', '/v1/key-requests', { body: validRequest });
+      expect(r.status).toBe(403);
+      expect(await r.json()).toMatchObject({ error: { code: 'key_requests_closed' } });
+    }
+    expect((await call('POST', '/v1/key-requests', { body: validRequest, token: 'wrong-token'.padEnd(40, 'y') })).status).toBe(401);
+    const list = await call('GET', '/v1/admin/key-requests', { token: ADMIN });
+    expect(((await list.json()) as { requests: unknown[] }).requests).toHaveLength(0);
+    expect((await call('POST', '/v1/key-requests', { body: validRequest, token: ADMIN })).status).toBe(201);
+  });
+
+  it('closing key requests does not affect existing keys', async () => {
+    const { apiKey } = await approvedKey();
+    env.KEY_REQUESTS_OPEN = 'false';
+    expect((await call('GET', '/v1/me', { token: apiKey })).status).toBe(200);
+    const ev = await call('POST', '/v1/events', { token: apiKey, body: { learnerId: 'u_1', type: 'reading.completed', ref: '67' } });
+    expect(ev.status).toBe(200);
   });
 
   it('validates fields', async () => {

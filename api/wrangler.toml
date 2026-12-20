@@ -19,6 +19,8 @@ database_id = "cb7ebe46-47e1-460b-90b2-594b2439de79"
 #   name = "EMAIL"
 
 [vars]
+# "true" opens POST /v1/key-requests to the public. Closed: only the admin token can create a request.
+KEY_REQUESTS_OPEN = "false"
 # Comma-separated origins allowed to POST /v1/key-requests from a browser (the landing page).
 ALLOWED_ORIGINS = "https://mutanafisoon.tajweedoo.com,https://tajweedoo-mutanafisoon.amsf321.workers.dev,http://localhost:4321"
 EVENTS_PER_MINUTE = "1200"

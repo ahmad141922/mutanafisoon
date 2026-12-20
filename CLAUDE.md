@@ -49,6 +49,7 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 على ويندوز بمسار طويل: أضف `--persist-to <مسار قصير>` لأوامر wrangler المحلية.
 
 ## ملاحظات تقنية
+- طلبات المفاتيح العامة مغلقة بطلب أحمد (2026-12-20): `KEY_REQUESTS_OPEN=false`، والنموذج أزيل من الصفحة. المفاتيح القائمة تعمل، ورمز الإدارة ما زال ينشئ طلبًا.
 - الإيميل عبر Amazon SES (`api/src/ses.ts`، المنطقة في `wrangler.toml`)، وكل محاولة في `email_log`.
 - حالة المتعلّم JSON واحد لكل (app, learner) في D1 مع عمود `version` (قفل تفاؤلي، 5 محاولات).
 - الأيام محلية حسب `timeZone`؛ الليل من المغرب للفجر (`prayerTimes` أو 18/5)، والجمعة من مغرب الخميس لمغرب الجمعة.
@@ -67,6 +68,5 @@ cd api && npm i && npx wrangler dev   # يحتاج .dev.vars (انظر .dev.vars
 - [ ] النشر التلقائي من GitHub (Workers Builds) — Root directory = `api` للـ API.
 - [x] npm: `@tajweedoo/mutanafisoon` منشورة منذ 0.2.1 (2026-12-20). النشر: `npm publish --access public` بعد `npm run build`، وبموافقة أحمد على كل إصدار.
 - [ ] تجربة React Native على جهاز حقيقي.
-- [ ] Turnstile على نموذج طلب المفتاح (مقترح لمنع السبام؛ يحتاج حساب Cloudflare).
 - [ ] قرار: هل نُلزم `id` لأحداث القراءة في الـ API؟ (الآن اختياري ومُوصى به).
 - [ ] اصطلاح موثّق لعدّ الحروف (معلّق حتى يقرّه أحمد).

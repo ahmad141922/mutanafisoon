@@ -30,13 +30,16 @@ check('health', h.status === 200 && h.data.ok, h);
 const b = await call('GET', '/v1/bisharat');
 check('bisharat (17, cached 1h)', b.data?.bisharat?.length === 17 && /max-age=3600/.test(b.headers.get('cache-control') ?? ''), b.status);
 
+const anon = await call('POST', '/v1/key-requests', { body: {} });
+check('public key requests closed (or validated when open)', [400, 403].includes(anon.status), anon);
 const kr = await call('POST', '/v1/key-requests', {
+  token: admin,
   body: {
     name: 'Smoke Test',
     email: 'smoke@example.com',
     appName: 'Smoke App',
     platform: 'web',
-    useCase: 'End-to-end smoke test of the hosted API flow.',
+    useCase: 'End-to-end smoke test of the API flow.',
     locale: 'en',
     website: '',
   },

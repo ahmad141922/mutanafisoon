@@ -3,7 +3,8 @@
 ## Unreleased (hosted API and site only)
 
 - Removed the "Apps using Mutanafisoon" showcase: the page section, the form fields, the admin toggle, and the routes `GET /v1/showcase`, `POST /v1/me/showcase` and `POST /v1/admin/apps/:id/showcase`.
-- The landing page shows the npm package first.
+- Public key requests are closed (`KEY_REQUESTS_OPEN`, default `false`); the form is gone from the landing page. Existing keys keep working, and `docs/API.md` explains how to run the API yourself.
+- The landing page is about the package: npm first, then the script file.
 - The npm package is unchanged.
 
 ## 0.2.1

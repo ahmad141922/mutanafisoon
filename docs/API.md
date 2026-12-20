@@ -1,6 +1,21 @@
-# Mutanafisoon hosted API
+# Mutanafisoon API
 
-Base URL: `https://mutanafisoon-api.tajweedoo.com` (beta).
+Most apps do not need this API: the npm package runs inside the app with no server and no key. Use the API when progress should follow a reader across devices.
+
+We no longer issue new keys for our own instance (`https://mutanafisoon-api.tajweedoo.com`); existing keys keep working. Run the API on your own Cloudflare account instead.
+
+## Run it yourself
+
+1. Clone the repository, then `npm i` in the root and in `api/`.
+2. `cd api && npx wrangler d1 create mutanafisoon`.
+3. In `api/wrangler.toml`: put your `database_id`, delete the `routes` line (or use your own domain), and change `EMAIL_FROM`, `PUBLIC_URL`, `API_URL` and `ALLOWED_ORIGINS` to yours.
+4. `npx wrangler d1 execute mutanafisoon --remote --file=schema.sql --config wrangler.toml`
+5. `npx wrangler secret put ADMIN_TOKEN --config wrangler.toml` (a random string of at least 24 characters).
+6. `npm run deploy`
+7. Create a key for your app: send `POST /v1/key-requests` with the admin token, then approve it (both below). The key is shown once.
+
+Email is optional. Without it, approvals still work and the key is in the approve response.
+
 All bodies are JSON (camelCase). Every error has the same shape:
 
 ```json
@@ -50,6 +65,8 @@ curl https://API/v1/bisharat
 ```
 
 ### `POST /v1/key-requests`
+Closed to the public unless `KEY_REQUESTS_OPEN=true`: without the admin token it returns `403 key_requests_closed`.
+
 CORS allowed only for `ALLOWED_ORIGINS`; a browser request from any other `Origin` gets `403 origin_not_allowed` (server-to-server calls without `Origin` are accepted). `website` is a honeypot and must be empty.
 
 | Field | Rule |
@@ -65,7 +82,7 @@ CORS allowed only for `ALLOWED_ORIGINS`; a browser request from any other `Origi
 | `locale` | `ar` (default) \| `en` |
 
 ```bash
-curl -X POST https://API/v1/key-requests -H 'content-type: application/json' -d '{
+curl -X POST https://API/v1/key-requests -H "authorization: Bearer $ADMIN_TOKEN" -H 'content-type: application/json' -d '{
   "name":"Ahmad","email":"dev@example.com","appName":"My Quran App","platform":"android",
   "useCase":"Daily wird reminders and progress for our students.","locale":"ar","website":""}'
 ```
@@ -181,6 +198,7 @@ Already decided → `409 already_decided`. The webhook gets `key_request.approve
 | --- | --- | --- |
 | `ADMIN_TOKEN` | secret | — (admin routes return `503 admin_disabled` without it) |
 | `NOTIFY_WEBHOOK_URL` | secret, optional | — |
+| `KEY_REQUESTS_OPEN` | var | `false` (only the admin token can create a key request) |
 | `ALLOWED_ORIGINS` | var | `http://localhost:4321` |
 | `EVENTS_PER_MINUTE` | var | `1200` |
 | `WEBHOOK_INCLUDE_KEY` | var | `false` |
