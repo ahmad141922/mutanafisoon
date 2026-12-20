@@ -195,18 +195,7 @@ input[type=email],input[type=url]{direction:ltr;text-align:start}
 
 .tag{font-size:11px;font-weight:600;color:var(--on-gold);background:var(--gold);border-radius:999px;padding:0 7px;margin-inline-start:4px;vertical-align:1px}
 .panel-note.soon{margin:0 0 12px;color:var(--gold)}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
-.check input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--lapis)}
-.apps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
-.apps:empty{display:none}
-.apps li{min-width:0}
-.apps a,.apps span.app{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}
-html[dir=rtl] .apps a,html[dir=rtl] .apps span.app{padding:10px 10px 10px 16px}
-.apps a:hover{border-color:var(--lapis)}
-.apps img,.apps .ini{width:44px;height:44px;border-radius:10px;flex:none;object-fit:contain;background:var(--deep)}
-.apps .ini{display:grid;place-items:center;font:700 18px var(--kufi);color:var(--lapis)}
-.apps-empty{color:var(--muted);margin:0}
-.apps-empty[hidden],.field[hidden]{display:none}footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer .tj{font-family:var(--kufi);color:var(--lapis);font-weight:700}
 
@@ -434,16 +423,6 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
   </div>
 </section>
 
-<section class="band" id="apps" aria-labelledby="appsTitle">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="appsTitle"><span data-l="ar">تطبيقات تستخدم متنافسون</span><span data-l="en">Apps using Mutanafisoon</span></h2>
-      <p><span data-l="ar">بموافقة أصحابها، ومرتبة أبجديًا. لا أرقام ولا ترتيب، فالتنافس هنا بين المرء ونفسه.</span><span data-l="en">With their owners' consent, listed alphabetically. No numbers and no ranking.</span></p>
-    </div>
-    <ul class="apps" id="appsList" aria-live="polite"></ul>
-    <p class="apps-empty" id="appsEmpty"><span data-l="ar">نبدأ الآن مع أول التطبيقات. <a href="#key">اطلب مفتاحًا</a> وكن منها.</span><span data-l="en">We are starting with our first apps. <a href="#key">Request a key</a> and be one of them.</span></p>
-  </div>
-</section>
 <section class="band" id="key" aria-labelledby="keyTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -496,14 +475,7 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
         <textarea id="f-use" name="useCase" required minlength="20" maxlength="2000" aria-describedby="f-use-hint"></textarea>
         <span class="hint" id="f-use-hint"><span data-l="ar">من 20 إلى 2000 حرف. صف تطبيقك والأحداث التي سترسلها.</span><span data-l="en">20 to 2000 characters. Describe your app and the events you will send.</span></span>
       </div>
-      <div class="field full showcase-opt">
-        <label class="check"><input type="checkbox" id="f-showcase" name="showcase" value="1"> <span><span data-l="ar">اعرض اسم تطبيقي وشعاره في قسم «تطبيقات تستخدم متنافسون»</span><span data-l="en">Show my app's name and logo under "Apps using Mutanafisoon"</span></span></label>
-        <span class="hint"><span data-l="ar">اختياري. لا يظهر إلا بعد مراجعتنا ومع استعمال فعلي، ويمكنك سحب الموافقة في أي وقت.</span><span data-l="en">Optional. Shown only after our review and with real usage; you can withdraw at any time.</span></span>
-      </div>
-      <div class="field full" id="logoField" hidden>
-        <label for="f-logo"><span data-l="ar">رابط الشعار</span><span data-l="en">Logo URL</span> <span class="opt"><span data-l="ar">(https، مربع، PNG أو SVG)</span><span data-l="en">(https, square, PNG or SVG)</span></span></label>
-        <input id="f-logo" name="logoUrl" type="url" maxlength="400" placeholder="https://">
-      </div>      <div class="vh" aria-hidden="true">
+      <div class="vh" aria-hidden="true">
         <label for="f-website">Website</label>
         <input id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
@@ -807,9 +779,7 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
       name: fd.get('name'), email: fd.get('email'), organization: fd.get('organization') || undefined,
       appName: fd.get('appName'), appUrl: fd.get('appUrl') || undefined, platform: fd.get('platform'),
       usersEstimate: fd.get('usersEstimate') || undefined, useCase: fd.get('useCase'),
-      locale: lang, website: fd.get('website') || '',
-      showcase: fd.get('showcase') === '1',
-      logoUrl: (fd.get('showcase') === '1' && fd.get('logoUrl')) || undefined
+      locale: lang, website: fd.get('website') || ''
     };
     var btn = document.getElementById('submitBtn');
     btn.disabled = true;
@@ -818,7 +788,7 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
-        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); logoField.hidden = true; return; }
+        if (res.ok) { setStatus('ok', T[lang].ok); form.reset(); return; }
         if (res.status === 429) { setStatus('err', T[lang].rate); return; }
         var msg = data && data.error && data.error.message;
         var generic = lang === 'ar'
@@ -829,55 +799,6 @@ const progress = await engine.getProgress('u_7f3a');</code></pre>
     }).catch(function () { setStatus('err', T[lang].net); })
       .then(function () { btn.disabled = false; });
   });
-
-  /* ------------------------------------------------------------- showcase */
-  var logoField = document.getElementById('logoField');
-  document.getElementById('f-showcase').addEventListener('change', function (e) {
-    logoField.hidden = !e.target.checked;
-  });
-
-  function initials(name) {
-    var parts = String(name || '').trim().split(/\s+/);
-    return ((parts[0] || '').charAt(0) + (parts[1] || '').charAt(0)).toUpperCase() || '؟';
-  }
-  function safeHttps(u) {
-    try { var x = new URL(u); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; }
-  }
-  function loadShowcase() {
-    var base = apiBase();
-    var list = document.getElementById('appsList');
-    var empty = document.getElementById('appsEmpty');
-    if (!base) return;
-    fetch(base + '/v1/showcase').then(function (r) { return r.ok ? r.json() : { apps: [] }; }).then(function (data) {
-      var apps = (data && data.apps) || [];
-      list.textContent = '';
-      apps.forEach(function (a) {
-        var li = document.createElement('li');
-        var href = safeHttps(a.url);
-        var box = document.createElement(href ? 'a' : 'span');
-        if (href) { box.href = href; box.target = '_blank'; box.rel = 'noopener noreferrer'; } else { box.className = 'app'; }
-        var ini = document.createElement('span');
-        ini.className = 'ini'; ini.setAttribute('aria-hidden', 'true'); ini.textContent = initials(a.name);
-        var logo = safeHttps(a.logoUrl);
-        if (logo) {
-          var img = document.createElement('img');
-          img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
-          img.width = 44; img.height = 44; img.src = logo;
-          img.onerror = function () { img.replaceWith(ini); };
-          box.appendChild(img);
-        } else {
-          box.appendChild(ini);
-        }
-        var name = document.createElement('span');
-        name.textContent = a.name;
-        box.appendChild(name);
-        li.appendChild(box);
-        list.appendChild(li);
-      });
-      empty.hidden = apps.length > 0;
-    }).catch(function () { /* keep the empty state */ });
-  }
-  loadShowcase();
 
   applyLang(lang);
 })();
